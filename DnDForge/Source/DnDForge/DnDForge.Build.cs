@@ -8,7 +8,7 @@ public class DnDForge : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 	
-		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore","UMG", "EnhancedInput" });
+		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore","UMG","Json","JsonUtilities", "LevelSequence", "MovieScene" , "EnhancedInput" });
 
 		PrivateDependencyModuleNames.AddRange(new string[] {  });
 

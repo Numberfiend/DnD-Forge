@@ -2,7 +2,8 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
-
+#include "LevelSequence.h"
+#include "Camera/CameraActor.h"
 #include "ForgePlayerController.generated.h"
 
 class UUserWidget;
@@ -23,6 +24,11 @@ public:
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "UI")
     TSubclassOf<UUserWidget> CharacterWorkshopClass;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Cinematics")
+    TObjectPtr<ULevelSequence> HubToWorkshopSequence;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Cinematics")
+    TObjectPtr<ULevelSequence> WorkshopToHubSequence;
+ 
 
 protected:
 
@@ -33,6 +39,7 @@ protected:
     ) override;
 
 private:
+    ACameraActor* FindMenuCamera(FName CameraName);
 
     UPROPERTY()
     TObjectPtr<UUserWidget> CurrentWidget;
@@ -41,10 +48,24 @@ private:
 
     void ShowMainHub();
 
+    void SetMenuCamera(FName CameraName);
+
     UFUNCTION()
     void ShowCharacterWorkshop();
     UFUNCTION()
     void ExitGame();
+
+    void PlayHubToWorkshopSequence();
+    UFUNCTION()
+    void OnHubToWorkshopSequenceFinished();
+
+    void PlayWorkshopToHubSequence();
+
+    UFUNCTION()
+    void ReturnToMainHub();
+
+    UFUNCTION()
+    void OnWorkshopToHubSequenceFinished();
 
     void SetCurrentWidget(TSubclassOf<UUserWidget> WidgetClass);
 };
