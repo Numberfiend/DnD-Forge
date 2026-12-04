@@ -491,7 +491,12 @@ void AForgePlayerController::OnSubclassChanged(const FText& NewText)
 }
 void AForgePlayerController::SaveCharacter()
 {
-    // Read Character Name
+    if (!CurrentWidget)
+    {
+        UE_LOG(LogTemp, Error, TEXT("CurrentWidget is null!"));
+        return;
+    }
+
     if (UEditableTextBox* NameTextBox =
         Cast<UEditableTextBox>(CurrentWidget->GetWidgetFromName(TEXT("TXT_CharacterName"))))
     {
@@ -531,5 +536,17 @@ void AForgePlayerController::SaveCharacter()
     {
         UE_LOG(LogTemp, Warning, TEXT("Please enter a character name."));
         return;
+    }
+
+    // Save Character
+    FString ErrorMessage;
+
+    if (CharacterFileManager::SaveCharacter(CurrentCharacterData, ErrorMessage))
+    {
+        UE_LOG(LogTemp, Log, TEXT("Character saved successfully!"));
+    }
+    else
+    {
+        UE_LOG(LogTemp, Error, TEXT("Failed to save character: %s"), *ErrorMessage);
     }
 }
