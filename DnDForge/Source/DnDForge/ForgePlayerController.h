@@ -83,5 +83,16 @@ private:
 
     void SetCurrentWidget(TSubclassOf<UUserWidget> WidgetClass);
 
-   
+    UFUNCTION()
+    void OnCharacterNameChanged(const FText& NewText);
+    UFUNCTION()
+    void OnSpeciesChanged(FString SelectedItem, ESelectInfo::Type SelectionType);
+    UFUNCTION()
+    void OnClassChanged(FString SelectedItem, ESelectInfo::Type SelectionType);
+    UFUNCTION()
+    void OnBackgroundChanged(const FText& NewText);
+    UFUNCTION()
+    void OnSubclassChanged(const FText& NewText);
+    UFUNCTION()
+    void SaveCharacter();
 };

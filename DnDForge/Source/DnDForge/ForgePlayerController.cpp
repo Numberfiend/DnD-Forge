@@ -226,6 +226,12 @@ void AForgePlayerController::SetCurrentWidget(
                     &AForgePlayerController::ReturnToWorkshop
                 );
             }
+            if (UButton* SaveButton =
+                Cast<UButton>(CurrentWidget->GetWidgetFromName(TEXT("BTN_SaveCharacter"))))
+            {
+                SaveButton->OnClicked.AddDynamic(
+                    this, &AForgePlayerController::SaveCharacter);
+            }
         }
 
         // Load Character Back button
@@ -282,6 +288,39 @@ void AForgePlayerController::SetCurrentWidget(
                 ClassCombo->AddOption(TEXT("Warlock"));
                 ClassCombo->AddOption(TEXT("Wizard"));
             }
+            if (UEditableTextBox* NameTextBox =
+                Cast<UEditableTextBox>(CurrentWidget->GetWidgetFromName(TEXT("TXT_CharacterName"))))
+            {
+                NameTextBox->OnTextChanged.AddDynamic(
+                    this, &AForgePlayerController::OnCharacterNameChanged);
+            }
+            if (UComboBoxString* SpeciesCombo =
+                Cast<UComboBoxString>(CurrentWidget->GetWidgetFromName(TEXT("CMB_Species"))))
+            {
+                SpeciesCombo->OnSelectionChanged.AddDynamic(
+                    this, &AForgePlayerController::OnSpeciesChanged);
+            }
+            if (UComboBoxString* ClassCombo =
+                Cast<UComboBoxString>(CurrentWidget->GetWidgetFromName(TEXT("CMB_Class"))))
+            {
+                ClassCombo->OnSelectionChanged.AddDynamic(
+                    this, &AForgePlayerController::OnClassChanged);
+            }
+            if (UEditableTextBox* BackgroundTextBox =
+                Cast<UEditableTextBox>(CurrentWidget->GetWidgetFromName(TEXT("TXT_Background"))))
+            {
+                BackgroundTextBox->OnTextChanged.AddDynamic(
+                    this, &AForgePlayerController::OnBackgroundChanged);
+            }
+
+            // Subclass
+            if (UEditableTextBox* SubclassTextBox =
+                Cast<UEditableTextBox>(CurrentWidget->GetWidgetFromName(TEXT("TXT_Subclass"))))
+            {
+                SubclassTextBox->OnTextChanged.AddDynamic(
+                    this, &AForgePlayerController::OnSubclassChanged);
+            }
+
         }
     }
 }
@@ -423,6 +462,74 @@ void AForgePlayerController::ReturnToWorkshop()
     SetCurrentWidget(CharacterWorkshopClass);
 }
 
+void AForgePlayerController::OnCharacterNameChanged(const FText& NewText)
+{
+    CurrentCharacterData.CharacterName = NewText.ToString();
+}
 
+void AForgePlayerController::OnSpeciesChanged(
+    FString SelectedItem,
+    ESelectInfo::Type SelectionType)
+{
+    CurrentCharacterData.Species = SelectedItem;
+}
 
+void AForgePlayerController::OnClassChanged(
+    FString SelectedItem,
+    ESelectInfo::Type SelectionType)
+{
+    CurrentCharacterData.Class = SelectedItem;
+}
+void AForgePlayerController::OnBackgroundChanged(const FText& NewText)
+{
+    CurrentCharacterData.Background = NewText.ToString();
+}
 
+void AForgePlayerController::OnSubclassChanged(const FText& NewText)
+{
+    CurrentCharacterData.Subclass = NewText.ToString();
+}
+void AForgePlayerController::SaveCharacter()
+{
+    // Read Character Name
+    if (UEditableTextBox* NameTextBox =
+        Cast<UEditableTextBox>(CurrentWidget->GetWidgetFromName(TEXT("TXT_CharacterName"))))
+    {
+        CurrentCharacterData.CharacterName = NameTextBox->GetText().ToString();
+    }
+
+    // Read Species
+    if (UComboBoxString* SpeciesCombo =
+        Cast<UComboBoxString>(CurrentWidget->GetWidgetFromName(TEXT("CMB_Species"))))
+    {
+        CurrentCharacterData.Species = SpeciesCombo->GetSelectedOption();
+    }
+
+    // Read Class
+    if (UComboBoxString* ClassCombo =
+        Cast<UComboBoxString>(CurrentWidget->GetWidgetFromName(TEXT("CMB_Class"))))
+    {
+        CurrentCharacterData.Class = ClassCombo->GetSelectedOption();
+    }
+
+    // Read Background
+    if (UEditableTextBox* BackgroundTextBox =
+        Cast<UEditableTextBox>(CurrentWidget->GetWidgetFromName(TEXT("TXT_Background"))))
+    {
+        CurrentCharacterData.Background = BackgroundTextBox->GetText().ToString();
+    }
+
+    // Read Subclass
+    if (UEditableTextBox* SubclassTextBox =
+        Cast<UEditableTextBox>(CurrentWidget->GetWidgetFromName(TEXT("TXT_Subclass"))))
+    {
+        CurrentCharacterData.Subclass = SubclassTextBox->GetText().ToString();
+    }
+
+    // Validate Character Name
+    if (CurrentCharacterData.CharacterName.TrimStartAndEnd().IsEmpty())
+    {
+        UE_LOG(LogTemp, Warning, TEXT("Please enter a character name."));
+        return;
+    }
+}
