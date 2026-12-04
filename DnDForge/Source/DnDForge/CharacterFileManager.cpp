@@ -10,7 +10,8 @@ bool CharacterFileManager::SaveCharacter(
     FString& OutError
 )
 {
-    if (CharacterData.CharacterName.IsEmpty())
+    
+    if (CharacterData.CharacterName.TrimStartAndEnd().IsEmpty())
     {
         OutError = TEXT("Character name cannot be empty.");
         return false;

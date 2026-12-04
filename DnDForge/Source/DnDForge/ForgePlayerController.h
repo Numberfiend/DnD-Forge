@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
 #include "LevelSequence.h"
+#include "CharacterData.h"
 #include "Camera/CameraActor.h"
 #include "ForgePlayerController.generated.h"
 
@@ -14,7 +15,7 @@ class DNDFORGE_API AForgePlayerController : public APlayerController
 	GENERATED_BODY()
 
 public:
-
+    ForgeCharacterData CurrentCharacterData;
     
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "UI")
     TSubclassOf<UUserWidget> TitleScreenClass;
@@ -24,6 +25,11 @@ public:
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "UI")
     TSubclassOf<UUserWidget> CharacterWorkshopClass;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "UI")
+    TSubclassOf<UUserWidget> CreateCharacterClass;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "UI")
+    TSubclassOf<UUserWidget> LoadCharacterClass;
+
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Cinematics")
     TObjectPtr<ULevelSequence> HubToWorkshopSequence;
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Cinematics")
@@ -53,6 +59,14 @@ private:
     UFUNCTION()
     void ShowCharacterWorkshop();
     UFUNCTION()
+    void ShowCreateCharacter();
+
+    UFUNCTION()
+    void ShowLoadCharacter();
+
+    UFUNCTION()
+    void ReturnToWorkshop();
+    UFUNCTION()
     void ExitGame();
 
     void PlayHubToWorkshopSequence();
@@ -68,4 +82,6 @@ private:
     void OnWorkshopToHubSequenceFinished();
 
     void SetCurrentWidget(TSubclassOf<UUserWidget> WidgetClass);
+
+   
 };

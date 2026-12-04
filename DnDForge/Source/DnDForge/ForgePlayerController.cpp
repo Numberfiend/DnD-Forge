@@ -1,4 +1,11 @@
 #include "ForgePlayerController.h"
+
+#include "CharacterFileManager.h"
+#include "Components/EditableTextBox.h"
+#include "Components/MultiLineEditableTextBox.h"
+#include "Components/TextBlock.h"
+#include "Components/ComboBoxString.h"
+
 #include "Blueprint/UserWidget.h"
 #include "Components/Button.h"
 #include "LevelSequencePlayer.h"
@@ -41,7 +48,6 @@ void AForgePlayerController::BeginPlay()
     InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
     SetInputMode(InputMode);
     bShowMouseCursor = true;
-
 
 }
 
@@ -179,6 +185,104 @@ void AForgePlayerController::SetCurrentWidget(
                 UE_LOG(LogTemp, Error, TEXT("Back button not found!"));
             }
         }
+        if (WidgetClass == CharacterWorkshopClass)
+        {
+            UButton* CreateButton = Cast<UButton>(
+                CurrentWidget->GetWidgetFromName(TEXT("BTN_CreateCharacter"))
+            );
+
+            if (CreateButton)
+            {
+                CreateButton->OnClicked.AddDynamic(
+                    this,
+                    &AForgePlayerController::ShowCreateCharacter
+                );
+            }
+
+            UButton* LoadButton = Cast<UButton>(
+                CurrentWidget->GetWidgetFromName(TEXT("BTN_LoadCharacter"))
+            );
+
+            if (LoadButton)
+            {
+                LoadButton->OnClicked.AddDynamic(
+                    this,
+                    &AForgePlayerController::ShowLoadCharacter
+                );
+            }
+        }
+
+        // Create Character Back button
+        if (WidgetClass == CreateCharacterClass)
+        {
+            UButton* BackButton = Cast<UButton>(
+                CurrentWidget->GetWidgetFromName(TEXT("BTN_BackToWorkshop"))
+            );
+
+            if (BackButton)
+            {
+                BackButton->OnClicked.AddDynamic(
+                    this,
+                    &AForgePlayerController::ReturnToWorkshop
+                );
+            }
+        }
+
+        // Load Character Back button
+        if (WidgetClass == LoadCharacterClass)
+        {
+            UButton* BackButton = Cast<UButton>(
+                CurrentWidget->GetWidgetFromName(TEXT("BTN_BackToWorkshop"))
+            );
+
+            if (BackButton)
+            {
+                BackButton->OnClicked.AddDynamic(
+                    this,
+                    &AForgePlayerController::ReturnToWorkshop
+                );
+            }
+        }
+        if (WidgetClass == CreateCharacterClass)
+        {
+            // Species dropdown
+            if (UComboBoxString* SpeciesCombo =
+                Cast<UComboBoxString>(CurrentWidget->GetWidgetFromName(TEXT("CMB_Species"))))
+            {
+                SpeciesCombo->ClearOptions();
+
+                SpeciesCombo->AddOption(TEXT("Aasimar"));
+                SpeciesCombo->AddOption(TEXT("Dragonborn"));
+                SpeciesCombo->AddOption(TEXT("Dwarf"));
+                SpeciesCombo->AddOption(TEXT("Elf"));
+                SpeciesCombo->AddOption(TEXT("Gnome"));
+                SpeciesCombo->AddOption(TEXT("Goliath"));
+                SpeciesCombo->AddOption(TEXT("Halfling"));
+                SpeciesCombo->AddOption(TEXT("Human"));
+                SpeciesCombo->AddOption(TEXT("Orc"));
+                SpeciesCombo->AddOption(TEXT("Tiefling"));
+            }
+
+            // Class dropdown
+            if (UComboBoxString* ClassCombo =
+                Cast<UComboBoxString>(CurrentWidget->GetWidgetFromName(TEXT("CMB_Class"))))
+            {
+                ClassCombo->ClearOptions();
+
+                ClassCombo->AddOption(TEXT("Barbarian"));
+                ClassCombo->AddOption(TEXT("Bard"));
+                ClassCombo->AddOption(TEXT("Cleric"));
+                ClassCombo->AddOption(TEXT("Druid"));
+                ClassCombo->AddOption(TEXT("Fighter"));
+                ClassCombo->AddOption(TEXT("Monk"));
+                ClassCombo->AddOption(TEXT("Paladin"));
+                ClassCombo->AddOption(TEXT("Ranger"));
+                ClassCombo->AddOption(TEXT("Rogue"));
+                ClassCombo->AddOption(TEXT("Sorcerer"));
+                ClassCombo->AddOption(TEXT("Warlock"));
+                ClassCombo->AddOption(TEXT("Wizard"));
+            }
+        }
     }
 }
 void AForgePlayerController::ExitGame()
@@ -286,3 +390,39 @@ void AForgePlayerController::SetMenuCamera(FName CameraTag)
         SetViewTarget(Camera);
     }
 }
+void AForgePlayerController::ShowCreateCharacter()
+{
+    if (!CreateCharacterClass)
+    {
+        UE_LOG(LogTemp, Error, TEXT("CreateCharacterClass is not assigned!"));
+        return;
+    }
+
+    SetCurrentWidget(CreateCharacterClass);
+}
+
+void AForgePlayerController::ShowLoadCharacter()
+{
+    if (!LoadCharacterClass)
+    {
+        UE_LOG(LogTemp, Error, TEXT("LoadCharacterClass is not assigned!"));
+        return;
+    }
+
+    SetCurrentWidget(LoadCharacterClass);
+}
+
+void AForgePlayerController::ReturnToWorkshop()
+{
+    if (!CharacterWorkshopClass)
+    {
+        UE_LOG(LogTemp, Error, TEXT("CharacterWorkshopClass is not assigned!"));
+        return;
+    }
+
+    SetCurrentWidget(CharacterWorkshopClass);
+}
+
+
+
+
