@@ -1,11 +1,12 @@
 #include "ForgePlayerController.h"
-
+#include "ForgeCharacterEntryWidget.h"
 #include "CharacterFileManager.h"
 #include "Components/EditableTextBox.h"
+#include "Components/UniformGridPanel.h"
 #include "Components/MultiLineEditableTextBox.h"
 #include "Components/TextBlock.h"
 #include "Components/ComboBoxString.h"
-
+#include "Components/ScrollBox.h"
 #include "Blueprint/UserWidget.h"
 #include "Components/Button.h"
 #include "LevelSequencePlayer.h"
@@ -247,6 +248,50 @@ void AForgePlayerController::SetCurrentWidget(
                     this,
                     &AForgePlayerController::ReturnToWorkshop
                 );
+            }
+            UUniformGridPanel* CharacterList = Cast<UUniformGridPanel>(
+                CurrentWidget->GetWidgetFromName(TEXT("UGP_CharacterList"))
+            );
+
+            if (CharacterList)
+            {
+                CharacterList->ClearChildren();
+
+                TArray<FString> SavedCharacters =
+                    CharacterFileManager::GetSavedCharacters();
+
+                int32 CharacterIndex = 0;
+
+                for (const FString& CharacterName : SavedCharacters)
+                {
+                    if (!CharacterListEntryClass)
+                    {
+                        UE_LOG(LogTemp, Error,
+                            TEXT("CharacterListEntryClass is not assigned!"));
+                        break;
+                    }
+
+                    UForgeCharacterEntryWidget* EntryWidget =
+                        CreateWidget<UForgeCharacterEntryWidget>(
+                            this,
+                            CharacterListEntryClass
+                        );
+
+                    if (EntryWidget)
+                    {
+                        EntryWidget->SetCharacterName(CharacterName);
+                        int32 Column = CharacterIndex % 3;
+                        int32 Row = CharacterIndex / 3;
+
+                        CharacterList->AddChildToUniformGrid(EntryWidget, Row, Column);
+                        CharacterIndex++;
+                    }
+                }
+            }
+            else
+            {
+                UE_LOG(LogTemp, Error,
+                    TEXT("Could not find SB_CharacterList!"));
             }
         }
         if (WidgetClass == CreateCharacterClass)

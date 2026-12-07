@@ -29,6 +29,8 @@ public:
     TSubclassOf<UUserWidget> CreateCharacterClass;
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "UI")
     TSubclassOf<UUserWidget> LoadCharacterClass;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "UI")
+    TSubclassOf<UUserWidget> CharacterListEntryClass;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Cinematics")
     TObjectPtr<ULevelSequence> HubToWorkshopSequence;
