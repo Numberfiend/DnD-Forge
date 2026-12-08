@@ -10,6 +10,12 @@
 class UButton;
 class UTextBlock;
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(
+    FOnCharacterEntrySelected,
+    const FString&,
+    CharacterName
+);
+
 UCLASS()
 class DNDFORGE_API UForgeCharacterEntryWidget : public UUserWidget
 {
@@ -19,6 +25,9 @@ public:
     void SetCharacterName(const FString& NewName);
 
     FString GetCharacterName() const { return CharacterName; }
+
+    UPROPERTY(BlueprintAssignable, Category = "Character")
+    FOnCharacterEntrySelected OnCharacterSelected;
 
 protected:
 

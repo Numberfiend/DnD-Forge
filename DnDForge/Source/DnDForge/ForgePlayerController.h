@@ -37,6 +37,8 @@ public:
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Cinematics")
     TObjectPtr<ULevelSequence> WorkshopToHubSequence;
  
+    UFUNCTION()
+    void OnCharacterEntrySelected(const FString& CharacterName);
 
 protected:
 
@@ -48,6 +50,8 @@ protected:
 
 private:
     ACameraActor* FindMenuCamera(FName CameraName);
+
+    FString SelectedCharacterName;
 
     UPROPERTY()
     TObjectPtr<UUserWidget> CurrentWidget;
@@ -67,7 +71,9 @@ private:
     void ShowLoadCharacter();
 
     UFUNCTION()
-    void ReturnToWorkshop();
+    void ReturnToWorkshop(); 
+    UFUNCTION()
+    void LoadSelectedCharacter();
     UFUNCTION()
     void ExitGame();
 

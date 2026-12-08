@@ -31,10 +31,5 @@ void UForgeCharacterEntryWidget::SetCharacterName(const FString& NewName)
 void UForgeCharacterEntryWidget::HandleSelection()
 {
     
-    UE_LOG(
-        LogTemp,
-        Log,
-        TEXT("Selected character: %s"),
-        *CharacterName
-    );
+    OnCharacterSelected.Broadcast(CharacterName);
 }

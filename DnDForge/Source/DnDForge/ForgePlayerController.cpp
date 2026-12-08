@@ -249,6 +249,18 @@ void AForgePlayerController::SetCurrentWidget(
                     &AForgePlayerController::ReturnToWorkshop
                 );
             }
+
+            UButton* LoadSelectedButton = Cast<UButton>(
+                CurrentWidget->GetWidgetFromName(TEXT("BTN_LoadCharacter"))
+            );
+
+            if (LoadSelectedButton)
+            {
+                LoadSelectedButton->OnClicked.AddDynamic(
+                    this,
+                    &AForgePlayerController::LoadSelectedCharacter
+                );
+            }
             UUniformGridPanel* CharacterList = Cast<UUniformGridPanel>(
                 CurrentWidget->GetWidgetFromName(TEXT("UGP_CharacterList"))
             );
@@ -280,6 +292,12 @@ void AForgePlayerController::SetCurrentWidget(
                     if (EntryWidget)
                     {
                         EntryWidget->SetCharacterName(CharacterName);
+
+                        EntryWidget->OnCharacterSelected.AddDynamic(
+                            this,
+                            &AForgePlayerController::OnCharacterEntrySelected
+                        );
+
                         int32 Column = CharacterIndex % 3;
                         int32 Row = CharacterIndex / 3;
 
@@ -364,6 +382,37 @@ void AForgePlayerController::SetCurrentWidget(
             {
                 SubclassTextBox->OnTextChanged.AddDynamic(
                     this, &AForgePlayerController::OnSubclassChanged);
+            }
+
+            //test test test
+            if (UEditableTextBox* NameTextBox =
+                Cast<UEditableTextBox>(CurrentWidget->GetWidgetFromName(TEXT("TXT_CharacterName"))))
+            {
+                NameTextBox->SetText(FText::FromString(CurrentCharacterData.CharacterName));
+            }
+
+            if (UComboBoxString* SpeciesCombo =
+                Cast<UComboBoxString>(CurrentWidget->GetWidgetFromName(TEXT("CMB_Species"))))
+            {
+                SpeciesCombo->SetSelectedOption(CurrentCharacterData.Species);
+            }
+
+            if (UComboBoxString* ClassCombo =
+                Cast<UComboBoxString>(CurrentWidget->GetWidgetFromName(TEXT("CMB_Class"))))
+            {
+                ClassCombo->SetSelectedOption(CurrentCharacterData.Class);
+            }
+
+            if (UEditableTextBox* BackgroundTextBox =
+                Cast<UEditableTextBox>(CurrentWidget->GetWidgetFromName(TEXT("TXT_Background"))))
+            {
+                BackgroundTextBox->SetText(FText::FromString(CurrentCharacterData.Background));
+            }
+
+            if (UEditableTextBox* SubclassTextBox =
+                Cast<UEditableTextBox>(CurrentWidget->GetWidgetFromName(TEXT("TXT_Subclass"))))
+            {
+                SubclassTextBox->SetText(FText::FromString(CurrentCharacterData.Subclass));
             }
 
         }
@@ -593,5 +642,50 @@ void AForgePlayerController::SaveCharacter()
     else
     {
         UE_LOG(LogTemp, Error, TEXT("Failed to save character: %s"), *ErrorMessage);
+    }
+}
+void AForgePlayerController::OnCharacterEntrySelected(const FString& CharacterName)
+{
+    SelectedCharacterName = CharacterName;
+
+    UE_LOG(
+        LogTemp,
+        Log,
+        TEXT("Selected Character: %s"),
+        *SelectedCharacterName
+    );
+}
+void AForgePlayerController::LoadSelectedCharacter()
+{
+    if (SelectedCharacterName.IsEmpty())
+    {
+        UE_LOG(LogTemp, Warning, TEXT("Please select a character first!"));
+        return;
+    }
+
+    FString ErrorMessage;
+
+    if (CharacterFileManager::LoadCharacter(
+        SelectedCharacterName,
+        CurrentCharacterData,
+        ErrorMessage))
+    {
+        UE_LOG(
+            LogTemp,
+            Log,
+            TEXT("Character loaded successfully: %s"),
+            *SelectedCharacterName
+        );
+
+        SetCurrentWidget(CreateCharacterClass);
+    }
+    else
+    {
+        UE_LOG(
+            LogTemp,
+            Error,
+            TEXT("Failed to load character: %s"),
+            *ErrorMessage
+        );
     }
 }
