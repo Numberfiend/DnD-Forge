@@ -415,6 +415,74 @@ void AForgePlayerController::SetCurrentWidget(
                 SubclassTextBox->SetText(FText::FromString(CurrentCharacterData.Subclass));
             }
 
+            //Ability Scores stuff
+            if (UButton* AbilityScoresButton = Cast<UButton>(
+                CurrentWidget->GetWidgetFromName(TEXT("BTN_Abilities"))))
+            {
+                AbilityScoresButton->OnClicked.AddDynamic(
+                    this, &AForgePlayerController::ShowAbilityScoresTab
+                );
+            }
+
+            StrengthTextBox = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_Strength"))
+            );
+
+            StrengthModifierText = Cast<UTextBlock>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_StrengthModifier"))
+            );
+            DexterityTextBox = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_Dexterity"))
+            );
+
+            DexterityModifierText = Cast<UTextBlock>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_DexterityModifier"))
+            );
+            ConstitutionTextBox = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_Constitution"))
+            );
+
+            ConstitutionModifierText = Cast<UTextBlock>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_ConstitutionModifier"))
+            );
+            IntelligenceTextBox = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_Intelligence"))
+            );
+
+            IntelligenceModifierText = Cast<UTextBlock>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_IntelligenceModifier"))
+            );
+            WisdomTextBox = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_Wisdom"))
+            );
+
+            WisdomModifierText = Cast<UTextBlock>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_WisdomModifier"))
+            );
+            CharismaTextBox = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_Charisma"))
+            );
+
+            CharismaModifierText = Cast<UTextBlock>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_CharismaModifier"))
+            );
+            if (StrengthTextBox)
+                StrengthTextBox->OnTextChanged.AddDynamic(this, &AForgePlayerController::OnStrengthChanged);
+
+            if (DexterityTextBox)
+                DexterityTextBox->OnTextChanged.AddDynamic(this, &AForgePlayerController::OnDexterityChanged);
+
+            if (ConstitutionTextBox)
+                ConstitutionTextBox->OnTextChanged.AddDynamic(this, &AForgePlayerController::OnConstitutionChanged);
+
+            if (IntelligenceTextBox)
+                IntelligenceTextBox->OnTextChanged.AddDynamic(this, &AForgePlayerController::OnIntelligenceChanged);
+
+            if (WisdomTextBox)
+                WisdomTextBox->OnTextChanged.AddDynamic(this, &AForgePlayerController::OnWisdomChanged);
+
+            if (CharismaTextBox)
+                CharismaTextBox->OnTextChanged.AddDynamic(this, &AForgePlayerController::OnCharismaChanged);
         }
     }
 }
@@ -531,6 +599,12 @@ void AForgePlayerController::ShowCreateCharacter()
         return;
     }
 
+    // Reset character data for a fresh character
+    CurrentCharacterData = ForgeCharacterData();
+
+    // Clear any previous selection
+    SelectedCharacterName.Empty();
+
     SetCurrentWidget(CreateCharacterClass);
 }
 
@@ -625,6 +699,26 @@ void AForgePlayerController::SaveCharacter()
         CurrentCharacterData.Subclass = SubclassTextBox->GetText().ToString();
     }
 
+    // Read Ability Scores
+    if (StrengthTextBox)
+        CurrentCharacterData.Strength = FCString::Atoi(*StrengthTextBox->GetText().ToString());
+
+    if (DexterityTextBox)
+        CurrentCharacterData.Dexterity = FCString::Atoi(*DexterityTextBox->GetText().ToString());
+
+    if (ConstitutionTextBox)
+        CurrentCharacterData.Constitution = FCString::Atoi(*ConstitutionTextBox->GetText().ToString());
+
+    if (IntelligenceTextBox)
+        CurrentCharacterData.Intelligence = FCString::Atoi(*IntelligenceTextBox->GetText().ToString());
+
+    if (WisdomTextBox)
+        CurrentCharacterData.Wisdom = FCString::Atoi(*WisdomTextBox->GetText().ToString());
+
+    if (CharismaTextBox)
+        CurrentCharacterData.Charisma = FCString::Atoi(*CharismaTextBox->GetText().ToString());
+
+
     // Validate Character Name
     if (CurrentCharacterData.CharacterName.TrimStartAndEnd().IsEmpty())
     {
@@ -688,4 +782,117 @@ void AForgePlayerController::LoadSelectedCharacter()
             *ErrorMessage
         );
     }
+}
+void AForgePlayerController::OnStrengthChanged(const FText& NewText)
+{
+    UpdateAbilityScore(NewText, TEXT("Strength"));
+}
+
+void AForgePlayerController::OnDexterityChanged(const FText& NewText)
+{
+    UpdateAbilityScore(NewText, TEXT("Dexterity"));
+}
+
+void AForgePlayerController::OnConstitutionChanged(const FText& NewText)
+{
+    UpdateAbilityScore(NewText, TEXT("Constitution"));
+}
+
+void AForgePlayerController::OnIntelligenceChanged(const FText& NewText)
+{
+    UpdateAbilityScore(NewText, TEXT("Intelligence"));
+}
+
+void AForgePlayerController::OnWisdomChanged(const FText& NewText)
+{
+    UpdateAbilityScore(NewText, TEXT("Wisdom"));
+}
+
+void AForgePlayerController::OnCharismaChanged(const FText& NewText)
+{
+    UpdateAbilityScore(NewText, TEXT("Charisma"));
+}
+void AForgePlayerController::ShowAbilityScoresTab()
+{
+    if (!CurrentWidget)
+    {
+        return;
+    }
+
+    UWidget* IdentityPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Origin"));
+    UWidget* AbilityScoresPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_AbilityScores"));
+
+    if (IdentityPanel)
+    {
+        IdentityPanel->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (AbilityScoresPanel)
+    {
+        AbilityScoresPanel->SetVisibility(ESlateVisibility::Visible);
+    }
+}
+void AForgePlayerController::UpdateAbilityScore(
+    const FText& NewText,
+    const FString& AbilityName)
+{
+    const int32 NewValue = FCString::Atoi(*NewText.ToString());
+
+    int32* Score = nullptr;
+    UTextBlock* ModifierText = nullptr;
+
+    if (AbilityName == TEXT("Strength"))
+    {
+        Score = &CurrentCharacterData.Strength;
+        ModifierText = StrengthModifierText;
+    }
+    else if (AbilityName == TEXT("Dexterity"))
+    {
+        Score = &CurrentCharacterData.Dexterity;
+        ModifierText = DexterityModifierText;
+    }
+    else if (AbilityName == TEXT("Constitution"))
+    {
+        Score = &CurrentCharacterData.Constitution;
+        ModifierText = ConstitutionModifierText;
+    }
+    else if (AbilityName == TEXT("Intelligence"))
+    {
+        Score = &CurrentCharacterData.Intelligence;
+        ModifierText = IntelligenceModifierText;
+    }
+    else if (AbilityName == TEXT("Wisdom"))
+    {
+        Score = &CurrentCharacterData.Wisdom;
+        ModifierText = WisdomModifierText;
+    }
+    else if (AbilityName == TEXT("Charisma"))
+    {
+        Score = &CurrentCharacterData.Charisma;
+        ModifierText = CharismaModifierText;
+    }
+
+    if (!Score || !ModifierText)
+    {
+        UE_LOG(LogTemp, Warning,
+            TEXT("Ability: %s | Score Found: %s | Modifier Found: %s"),
+            *AbilityName,
+            Score ? TEXT("YES") : TEXT("NO"),
+            ModifierText ? TEXT("YES") : TEXT("NO")
+        );
+        return;
+
+    }
+
+    *Score = NewValue;
+
+    const int32 Modifier = FMath::FloorToInt((NewValue - 10) / 2.0f);
+
+    const FString ModifierString = FString::Printf(
+        TEXT("Modifier: %s%d"),
+        Modifier >= 0 ? TEXT("+") : TEXT(""),
+        Modifier
+    );
+
+    ModifierText->SetText(FText::FromString(ModifierString));
 }

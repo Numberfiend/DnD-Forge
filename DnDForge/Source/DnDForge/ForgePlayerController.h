@@ -4,6 +4,8 @@
 #include "GameFramework/PlayerController.h"
 #include "LevelSequence.h"
 #include "CharacterData.h"
+#include "Components/EditableTextBox.h"
+#include "Components/TextBlock.h"
 #include "Camera/CameraActor.h"
 #include "ForgePlayerController.generated.h"
 
@@ -103,4 +105,60 @@ private:
     void OnSubclassChanged(const FText& NewText);
     UFUNCTION()
     void SaveCharacter();
+
+    UFUNCTION()
+    void ShowAbilityScoresTab();
+
+    void UpdateAbilityScore(const FText& NewText, const FString& AbilityName);
+
+    //Ability Scores
+    UPROPERTY()
+    UEditableTextBox*StrengthTextBox;
+
+    UPROPERTY()
+    UTextBlock* StrengthModifierText;
+    UPROPERTY()
+    UEditableTextBox* DexterityTextBox;
+
+    UPROPERTY()
+    UTextBlock* DexterityModifierText;
+    UPROPERTY()
+    UEditableTextBox* ConstitutionTextBox;
+
+    UPROPERTY()
+    UTextBlock* ConstitutionModifierText;
+    UPROPERTY()
+    UEditableTextBox* IntelligenceTextBox;
+
+    UPROPERTY()
+    UTextBlock* IntelligenceModifierText;
+    UPROPERTY()
+    UEditableTextBox* WisdomTextBox;
+
+    UPROPERTY()
+    UTextBlock* WisdomModifierText;
+    UPROPERTY()
+    UEditableTextBox* CharismaTextBox;
+
+    UPROPERTY()
+    UTextBlock* CharismaModifierText;
+
+    UFUNCTION()
+    void OnStrengthChanged(const FText& NewText);
+
+    UFUNCTION()
+    void OnDexterityChanged(const FText& NewText);
+
+    UFUNCTION()
+    void OnConstitutionChanged(const FText& NewText);
+
+    UFUNCTION()
+    void OnIntelligenceChanged(const FText& NewText);
+
+    UFUNCTION()
+    void OnWisdomChanged(const FText& NewText);
+
+    UFUNCTION()
+    void OnCharismaChanged(const FText& NewText);
+
 };
