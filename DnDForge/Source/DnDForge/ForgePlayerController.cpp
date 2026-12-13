@@ -384,6 +384,8 @@ void AForgePlayerController::SetCurrentWidget(
                     this, &AForgePlayerController::OnSubclassChanged);
             }
 
+
+
             //test test test
             if (UEditableTextBox* NameTextBox =
                 Cast<UEditableTextBox>(CurrentWidget->GetWidgetFromName(TEXT("TXT_CharacterName"))))
@@ -415,7 +417,14 @@ void AForgePlayerController::SetCurrentWidget(
                 SubclassTextBox->SetText(FText::FromString(CurrentCharacterData.Subclass));
             }
 
-            //Ability Scores stuff
+
+            //UI Tabs
+            if (UButton* IdentityButton = Cast<UButton>(
+                CurrentWidget->GetWidgetFromName(TEXT("BTN_Origin"))))
+            {
+                IdentityButton->OnClicked.AddDynamic(
+                    this, &AForgePlayerController::ShowOriginTab);
+            }
             if (UButton* AbilityScoresButton = Cast<UButton>(
                 CurrentWidget->GetWidgetFromName(TEXT("BTN_Abilities"))))
             {
@@ -466,6 +475,42 @@ void AForgePlayerController::SetCurrentWidget(
             CharismaModifierText = Cast<UTextBlock>(
                 CurrentWidget->GetWidgetFromName(TEXT("TXT_CharismaModifier"))
             );
+
+            if (StrengthTextBox)
+            {
+                StrengthTextBox->SetText(FText::AsNumber(CurrentCharacterData.Strength));
+                UpdateAbilityScore(StrengthTextBox->GetText(), TEXT("Strength"));
+            }
+
+            if (DexterityTextBox)
+            {
+                DexterityTextBox->SetText(FText::AsNumber(CurrentCharacterData.Dexterity));
+                UpdateAbilityScore(DexterityTextBox->GetText(), TEXT("Dexterity"));
+            }
+
+            if (ConstitutionTextBox)
+            {
+                ConstitutionTextBox->SetText(FText::AsNumber(CurrentCharacterData.Constitution));
+                UpdateAbilityScore(ConstitutionTextBox->GetText(), TEXT("Constitution"));
+            }
+
+            if (IntelligenceTextBox)
+            {
+                IntelligenceTextBox->SetText(FText::AsNumber(CurrentCharacterData.Intelligence));
+                UpdateAbilityScore(IntelligenceTextBox->GetText(), TEXT("Intelligence"));
+            }
+
+            if (WisdomTextBox)
+            {
+                WisdomTextBox->SetText(FText::AsNumber(CurrentCharacterData.Wisdom));
+                UpdateAbilityScore(WisdomTextBox->GetText(), TEXT("Wisdom"));
+            }
+            if (CharismaTextBox)
+            {
+                CharismaTextBox->SetText(FText::AsNumber(CurrentCharacterData.Charisma));
+                UpdateAbilityScore(CharismaTextBox->GetText(), TEXT("Charisma"));
+            }
+
             if (StrengthTextBox)
                 StrengthTextBox->OnTextChanged.AddDynamic(this, &AForgePlayerController::OnStrengthChanged);
 
@@ -772,6 +817,15 @@ void AForgePlayerController::LoadSelectedCharacter()
         );
 
         SetCurrentWidget(CreateCharacterClass);
+        UE_LOG(LogTemp, Warning,
+            TEXT("Loaded scores - STR: %d DEX: %d CON: %d INT: %d WIS: %d CHA: %d"),
+            CurrentCharacterData.Strength,
+            CurrentCharacterData.Dexterity,
+            CurrentCharacterData.Constitution,
+            CurrentCharacterData.Intelligence,
+            CurrentCharacterData.Wisdom,
+            CurrentCharacterData.Charisma
+        );
     }
     else
     {
@@ -811,6 +865,29 @@ void AForgePlayerController::OnWisdomChanged(const FText& NewText)
 void AForgePlayerController::OnCharismaChanged(const FText& NewText)
 {
     UpdateAbilityScore(NewText, TEXT("Charisma"));
+}
+void AForgePlayerController::ShowOriginTab()
+{
+    if (!CurrentWidget)
+    {
+        return;
+    }
+
+    UWidget* OriginPanel =
+        CurrentWidget->GetWidgetFromName(TEXT("VB_Origin"));
+
+    UWidget* AbilityScoresPanel =
+        CurrentWidget->GetWidgetFromName(TEXT("VB_AbilityScores"));
+
+    if (OriginPanel)
+    {
+        OriginPanel->SetVisibility(ESlateVisibility::Visible);
+    }
+
+    if (AbilityScoresPanel)
+    {
+        AbilityScoresPanel->SetVisibility(ESlateVisibility::Collapsed);
+    }
 }
 void AForgePlayerController::ShowAbilityScoresTab()
 {

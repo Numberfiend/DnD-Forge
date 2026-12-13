@@ -107,6 +107,8 @@ private:
     void SaveCharacter();
 
     UFUNCTION()
+    void ShowOriginTab();
+    UFUNCTION()
     void ShowAbilityScoresTab();
 
     void UpdateAbilityScore(const FText& NewText, const FString& AbilityName);
