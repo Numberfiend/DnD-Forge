@@ -5,6 +5,7 @@
 #include "Components/UniformGridPanel.h"
 #include "Components/MultiLineEditableTextBox.h"
 #include "Components/TextBlock.h"
+#include "Components/CheckBox.h"
 #include "Components/ComboBoxString.h"
 #include "Components/ScrollBox.h"
 #include "Blueprint/UserWidget.h"
@@ -233,6 +234,18 @@ void AForgePlayerController::SetCurrentWidget(
                 SaveButton->OnClicked.AddDynamic(
                     this, &AForgePlayerController::SaveCharacter);
             }
+
+            UButton* LoadButton = Cast<UButton>(
+                CurrentWidget->GetWidgetFromName(TEXT("BTN_LoadCharacter"))
+            );
+
+            if (LoadButton)
+            {
+                LoadButton->OnClicked.AddDynamic(
+                    this,
+                    &AForgePlayerController::ShowLoadCharacter
+                );
+            }
         }
 
         // Load Character Back button
@@ -261,6 +274,7 @@ void AForgePlayerController::SetCurrentWidget(
                     &AForgePlayerController::LoadSelectedCharacter
                 );
             }
+            
             UUniformGridPanel* CharacterList = Cast<UUniformGridPanel>(
                 CurrentWidget->GetWidgetFromName(TEXT("UGP_CharacterList"))
             );
@@ -432,6 +446,12 @@ void AForgePlayerController::SetCurrentWidget(
                     this, &AForgePlayerController::ShowAbilityScoresTab
                 );
             }
+            if (UButton* CombatButton = Cast<UButton>(
+                CurrentWidget->GetWidgetFromName(TEXT("BTN_Combat"))))
+            {
+                CombatButton->OnClicked.AddDynamic(
+                    this, &AForgePlayerController::ShowCombatTab);
+            }
 
             StrengthTextBox = Cast<UEditableTextBox>(
                 CurrentWidget->GetWidgetFromName(TEXT("TXT_Strength"))
@@ -475,6 +495,43 @@ void AForgePlayerController::SetCurrentWidget(
             CharismaModifierText = Cast<UTextBlock>(
                 CurrentWidget->GetWidgetFromName(TEXT("TXT_CharismaModifier"))
             );
+
+            StrengthSavingThrowCheckBox = Cast<UCheckBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("CB_Strength")));
+
+            DexteritySavingThrowCheckBox = Cast<UCheckBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("CB_Dexterity")));
+
+            ConstitutionSavingThrowCheckBox = Cast<UCheckBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("CB_Constitution")));
+
+            IntelligenceSavingThrowCheckBox = Cast<UCheckBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("CB_Intelligence")));
+
+            WisdomSavingThrowCheckBox = Cast<UCheckBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("CB_Wisdom")));
+
+            CharismaSavingThrowCheckBox = Cast<UCheckBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("CB_Charisma")));
+
+            StrengthSavingThrowCheckBox->SetIsChecked(
+                CurrentCharacterData.SavingThrowProficiencies.Contains(TEXT("Str")));
+
+            DexteritySavingThrowCheckBox->SetIsChecked(
+                CurrentCharacterData.SavingThrowProficiencies.Contains(TEXT("Dex")));
+
+            ConstitutionSavingThrowCheckBox->SetIsChecked(
+                CurrentCharacterData.SavingThrowProficiencies.Contains(TEXT("Con")));
+
+            IntelligenceSavingThrowCheckBox->SetIsChecked(
+                CurrentCharacterData.SavingThrowProficiencies.Contains(TEXT("Int")));
+
+            WisdomSavingThrowCheckBox->SetIsChecked(
+                CurrentCharacterData.SavingThrowProficiencies.Contains(TEXT("Wis")));
+
+            CharismaSavingThrowCheckBox->SetIsChecked(
+                CurrentCharacterData.SavingThrowProficiencies.Contains(TEXT("Cha")));
+
 
             if (StrengthTextBox)
             {
@@ -763,6 +820,38 @@ void AForgePlayerController::SaveCharacter()
     if (CharismaTextBox)
         CurrentCharacterData.Charisma = FCString::Atoi(*CharismaTextBox->GetText().ToString());
 
+    CurrentCharacterData.SavingThrowProficiencies.Empty();
+
+    if (StrengthSavingThrowCheckBox && StrengthSavingThrowCheckBox->IsChecked())
+    {
+        CurrentCharacterData.SavingThrowProficiencies.Add(TEXT("Str"));
+    }
+
+    if (DexteritySavingThrowCheckBox && DexteritySavingThrowCheckBox->IsChecked())
+    {
+        CurrentCharacterData.SavingThrowProficiencies.Add(TEXT("Dex"));
+    }
+
+    if (ConstitutionSavingThrowCheckBox && ConstitutionSavingThrowCheckBox->IsChecked())
+    {
+        CurrentCharacterData.SavingThrowProficiencies.Add(TEXT("Con"));
+    }
+
+    if (IntelligenceSavingThrowCheckBox && IntelligenceSavingThrowCheckBox->IsChecked())
+    {
+        CurrentCharacterData.SavingThrowProficiencies.Add(TEXT("Int"));
+    }
+
+    if (WisdomSavingThrowCheckBox && WisdomSavingThrowCheckBox->IsChecked())
+    {
+        CurrentCharacterData.SavingThrowProficiencies.Add(TEXT("Wis"));
+    }
+
+    if (CharismaSavingThrowCheckBox && CharismaSavingThrowCheckBox->IsChecked())
+    {
+        CurrentCharacterData.SavingThrowProficiencies.Add(TEXT("Cha"));
+    }
+
 
     // Validate Character Name
     if (CurrentCharacterData.CharacterName.TrimStartAndEnd().IsEmpty())
@@ -815,17 +904,7 @@ void AForgePlayerController::LoadSelectedCharacter()
             TEXT("Character loaded successfully: %s"),
             *SelectedCharacterName
         );
-
         SetCurrentWidget(CreateCharacterClass);
-        UE_LOG(LogTemp, Warning,
-            TEXT("Loaded scores - STR: %d DEX: %d CON: %d INT: %d WIS: %d CHA: %d"),
-            CurrentCharacterData.Strength,
-            CurrentCharacterData.Dexterity,
-            CurrentCharacterData.Constitution,
-            CurrentCharacterData.Intelligence,
-            CurrentCharacterData.Wisdom,
-            CurrentCharacterData.Charisma
-        );
     }
     else
     {
@@ -873,11 +952,9 @@ void AForgePlayerController::ShowOriginTab()
         return;
     }
 
-    UWidget* OriginPanel =
-        CurrentWidget->GetWidgetFromName(TEXT("VB_Origin"));
-
-    UWidget* AbilityScoresPanel =
-        CurrentWidget->GetWidgetFromName(TEXT("VB_AbilityScores"));
+    UWidget* OriginPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Origin"));
+    UWidget* AbilityScoresPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_AbilityScores"));
+    UWidget* CombatPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat"));
 
     if (OriginPanel)
     {
@@ -887,6 +964,11 @@ void AForgePlayerController::ShowOriginTab()
     if (AbilityScoresPanel)
     {
         AbilityScoresPanel->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (CombatPanel)
+    {
+        CombatPanel->SetVisibility(ESlateVisibility::Collapsed);
     }
 }
 void AForgePlayerController::ShowAbilityScoresTab()
@@ -898,6 +980,7 @@ void AForgePlayerController::ShowAbilityScoresTab()
 
     UWidget* IdentityPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Origin"));
     UWidget* AbilityScoresPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_AbilityScores"));
+    UWidget* CombatPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat"));
 
     if (IdentityPanel)
     {
@@ -908,7 +991,40 @@ void AForgePlayerController::ShowAbilityScoresTab()
     {
         AbilityScoresPanel->SetVisibility(ESlateVisibility::Visible);
     }
+
+    if (CombatPanel)
+    {
+        CombatPanel->SetVisibility(ESlateVisibility::Collapsed);
+    }
 }
+void AForgePlayerController::ShowCombatTab()
+{
+    if (!CurrentWidget)
+    {
+        return;
+    }
+
+    UWidget* IdentityPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Origin"));
+    UWidget* AbilityScoresPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_AbilityScores"));
+    UWidget* CombatPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat"));
+
+    if (IdentityPanel)
+    {
+        IdentityPanel->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (AbilityScoresPanel)
+    {
+        AbilityScoresPanel->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (CombatPanel)    
+    {
+        CombatPanel->SetVisibility(ESlateVisibility::Visible);
+    }
+}
+
+
 void AForgePlayerController::UpdateAbilityScore(
     const FText& NewText,
     const FString& AbilityName)

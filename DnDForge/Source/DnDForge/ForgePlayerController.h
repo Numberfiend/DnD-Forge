@@ -6,6 +6,7 @@
 #include "CharacterData.h"
 #include "Components/EditableTextBox.h"
 #include "Components/TextBlock.h"
+#include "Components/CheckBox.h"
 #include "Camera/CameraActor.h"
 #include "ForgePlayerController.generated.h"
 
@@ -110,6 +111,12 @@ private:
     void ShowOriginTab();
     UFUNCTION()
     void ShowAbilityScoresTab();
+    UFUNCTION()
+    void ShowCombatTab();
+    //UFUNCTION()
+    //void ShowFeaturesTab();
+    //UFUNCTION()
+   // void ShowInventoryTab();
 
     void UpdateAbilityScore(const FText& NewText, const FString& AbilityName);
 
@@ -144,6 +151,19 @@ private:
 
     UPROPERTY()
     UTextBlock* CharismaModifierText;
+
+    UPROPERTY()
+    UCheckBox* StrengthSavingThrowCheckBox;
+    UPROPERTY()
+    UCheckBox* DexteritySavingThrowCheckBox;
+    UPROPERTY()
+    UCheckBox* ConstitutionSavingThrowCheckBox;
+    UPROPERTY()
+    UCheckBox* IntelligenceSavingThrowCheckBox;
+    UPROPERTY()
+    UCheckBox* WisdomSavingThrowCheckBox;
+    UPROPERTY()
+    UCheckBox* CharismaSavingThrowCheckBox;
 
     UFUNCTION()
     void OnStrengthChanged(const FText& NewText);
