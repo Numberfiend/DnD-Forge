@@ -79,8 +79,6 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Origin")
     FString Background;
 
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Origin")
-    int32 Level = 1;
 
     //Ability Scores
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Abilities")
@@ -146,24 +144,36 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Save")
     int32 FormatVersion = 1;
 
-    //Combat Essentials
+    //Combat
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+    int32 Level = 1;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+    int32 ArmourClass = 10;
+
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
     int32 MaximumHitPoints = 10;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
-    int32 CurrentHitPoints = 10;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
-    int32 TempHitPoints = 0;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
-    int32 ArmourClass = 10;
+    FString HitDie;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
     int32 Initiative = 0;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
     int32 Speed = 30;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+    FString Size;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+    int32 PassivePerception = 30;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+    int32 CurrentHitPoints = 10;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+    int32 TempHitPoints = 0;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
     int32 DeathSaveSuccess = 0;
