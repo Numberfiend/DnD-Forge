@@ -585,6 +585,73 @@ void AForgePlayerController::SetCurrentWidget(
 
             if (CharismaTextBox)
                 CharismaTextBox->OnTextChanged.AddDynamic(this, &AForgePlayerController::OnCharismaChanged);
+
+            //CombatTextboxes
+            Level = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_Level"))
+            );
+            ArmourClass = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_AC"))
+            );
+            HitPoint = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_HP"))
+            );
+            HitDie = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_HD"))
+            );
+            Initiative = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_Initiative"))
+            );
+            Speed = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_Speed"))
+            );
+            Size = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_Size"))
+            );
+            PassivePerception = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_PP"))
+            );
+            SpellcastingAbility = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_SpAb"))
+            );
+            SpellSaveDC = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_SSDC"))
+            );
+            SpellAttackBonus = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_SAB"))
+            );
+            if (Level)
+                Level->SetText(FText::AsNumber(CurrentCharacterData.Level));
+
+            if (ArmourClass)
+                ArmourClass->SetText(FText::AsNumber(CurrentCharacterData.ArmourClass));
+
+            if (HitPoint)
+                HitPoint->SetText(FText::AsNumber(CurrentCharacterData.MaximumHitPoints));
+
+            if (HitDie)
+                HitDie->SetText(FText::FromString(CurrentCharacterData.HitDie));
+
+            if (Initiative)
+                Initiative->SetText(FText::AsNumber(CurrentCharacterData.Initiative));
+
+            if (Speed)
+                Speed->SetText(FText::AsNumber(CurrentCharacterData.Speed));
+
+            if (Size)
+                Size->SetText(FText::FromString(CurrentCharacterData.Size));
+
+            if (PassivePerception)
+                PassivePerception->SetText(FText::AsNumber(CurrentCharacterData.PassivePerception));
+
+            if (SpellcastingAbility)
+                SpellcastingAbility->SetText(FText::FromString(CurrentCharacterData.SpellcastingAbility));
+
+            if (SpellSaveDC)
+                SpellSaveDC->SetText(FText::AsNumber(CurrentCharacterData.SpellSaveDC));
+
+            if (SpellAttackBonus)
+                SpellAttackBonus->SetText(FText::AsNumber(CurrentCharacterData.SpellAttackBonus));
         }
     }
 }
@@ -852,6 +919,29 @@ void AForgePlayerController::SaveCharacter()
         CurrentCharacterData.SavingThrowProficiencies.Add(TEXT("Cha"));
     }
 
+    //Combat
+    if (Level)
+        CurrentCharacterData.Level = FCString::Atoi(*Level->GetText().ToString());
+    if (ArmourClass)
+        CurrentCharacterData.ArmourClass = FCString::Atoi(*ArmourClass->GetText().ToString());
+    if (HitPoint)
+        CurrentCharacterData.MaximumHitPoints = FCString::Atoi(*HitPoint->GetText().ToString());
+    if (HitDie)
+        CurrentCharacterData.HitDie = *HitDie->GetText().ToString();
+    if (Initiative)
+        CurrentCharacterData.Initiative = FCString::Atoi(*Initiative->GetText().ToString());
+    if (Speed)
+        CurrentCharacterData.Speed = FCString::Atoi(*Speed->GetText().ToString());
+    if (Size)
+        CurrentCharacterData.Size = *Size->GetText().ToString();
+    if (PassivePerception)
+        CurrentCharacterData.PassivePerception = FCString::Atoi(*PassivePerception->GetText().ToString());
+    if (SpellcastingAbility)
+        CurrentCharacterData.SpellcastingAbility = *SpellcastingAbility->GetText().ToString();
+    if (SpellSaveDC)
+        CurrentCharacterData.SpellSaveDC = FCString::Atoi(*SpellSaveDC->GetText().ToString());
+    if (SpellAttackBonus)
+        CurrentCharacterData.SpellAttackBonus = FCString::Atoi(*SpellAttackBonus->GetText().ToString());
 
     // Validate Character Name
     if (CurrentCharacterData.CharacterName.TrimStartAndEnd().IsEmpty())

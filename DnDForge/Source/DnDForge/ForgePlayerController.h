@@ -165,6 +165,28 @@ private:
     UPROPERTY()
     UCheckBox* CharismaSavingThrowCheckBox;
 
+    UPROPERTY()
+    UEditableTextBox* Level;
+    UPROPERTY()
+    UEditableTextBox* ArmourClass;
+    UPROPERTY()
+    UEditableTextBox* HitPoint;
+    UPROPERTY()
+    UEditableTextBox* HitDie;
+    UPROPERTY()
+    UEditableTextBox* Initiative;
+    UPROPERTY()
+    UEditableTextBox* Speed;
+    UPROPERTY()
+    UEditableTextBox* Size;
+    UPROPERTY()
+    UEditableTextBox* PassivePerception;
+    UPROPERTY()
+    UEditableTextBox* SpellcastingAbility;
+    UPROPERTY()
+    UEditableTextBox* SpellSaveDC;
+    UPROPERTY()
+    UEditableTextBox* SpellAttackBonus;
     UFUNCTION()
     void OnStrengthChanged(const FText& NewText);
 
