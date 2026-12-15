@@ -246,6 +246,36 @@ void AForgePlayerController::SetCurrentWidget(
                     &AForgePlayerController::ShowLoadCharacter
                 );
             }
+            if (UButton* AddClassFeatureButton =
+                Cast<UButton>(CurrentWidget->GetWidgetFromName(TEXT("BTN_AddClassFeature"))))
+            {
+                AddClassFeatureButton->OnClicked.AddDynamic(this, &AForgePlayerController::AddClassFeature);
+            }
+
+            if (UButton* AddSpeciesFeatureButton =
+                Cast<UButton>(CurrentWidget->GetWidgetFromName(TEXT("BTN_AddSpeciesFeature"))))
+            {
+                AddSpeciesFeatureButton->OnClicked.AddDynamic(this, &AForgePlayerController::AddSpeciesFeature);
+            }
+
+            if (UButton* AddFeatButton =
+                Cast<UButton>(CurrentWidget->GetWidgetFromName(TEXT("BTN_AddFeat"))))
+            {
+                AddFeatButton->OnClicked.AddDynamic(this, &AForgePlayerController::AddFeat);
+            }
+
+            if (UButton* AddSpellButton =
+                Cast<UButton>(CurrentWidget->GetWidgetFromName(TEXT("BTN_AddSpell"))))
+            {
+                AddSpellButton->OnClicked.AddDynamic(this, &AForgePlayerController::AddSpell);
+            }
+
+            if (UButton* AddItemButton = Cast<UButton>(
+                CurrentWidget->GetWidgetFromName(TEXT("BTN_AddItem"))))
+            {
+                AddItemButton->OnClicked.AddDynamic(
+                    this, &AForgePlayerController::AddInventoryItem);
+            }
         }
 
         // Load Character Back button
@@ -452,6 +482,25 @@ void AForgePlayerController::SetCurrentWidget(
                 CombatButton->OnClicked.AddDynamic(
                     this, &AForgePlayerController::ShowCombatTab);
             }
+            if (UButton* FeaturesButton = Cast<UButton>(
+                CurrentWidget->GetWidgetFromName(TEXT("BTN_Features"))))
+            {
+                FeaturesButton->OnClicked.AddDynamic(
+                    this, &AForgePlayerController::ShowFeaturesTab);
+                
+            }
+            if (UButton* SpellButton = Cast <UButton>(
+                CurrentWidget->GetWidgetFromName(TEXT("BTN_Spells"))))
+            {
+                SpellButton->OnClicked.AddDynamic(
+                    this, &AForgePlayerController::ShowSpellTab);
+            }
+            if (UButton* InventoryButton = Cast <UButton>(
+                CurrentWidget->GetWidgetFromName(TEXT("BTN_Inventory"))))
+            {
+                InventoryButton->OnClicked.AddDynamic(
+                    this, &AForgePlayerController::ShowInventoryTab);
+            }
 
             StrengthTextBox = Cast<UEditableTextBox>(
                 CurrentWidget->GetWidgetFromName(TEXT("TXT_Strength"))
@@ -652,6 +701,109 @@ void AForgePlayerController::SetCurrentWidget(
 
             if (SpellAttackBonus)
                 SpellAttackBonus->SetText(FText::AsNumber(CurrentCharacterData.SpellAttackBonus));
+
+            SMW = Cast<UCheckBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("CB_SMW")));
+            SRW = Cast<UCheckBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("CB_SRW")));
+            MMW = Cast<UCheckBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("CB_MMW")));
+            MRW = Cast<UCheckBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("CB_MRW")));
+            LightArmour = Cast<UCheckBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("CB_LA")));
+            MediumArmour = Cast<UCheckBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("CB_MA")));
+            HeavyArmour = Cast<UCheckBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("CB_HA")));
+            Shields = Cast<UCheckBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("CB_Sh")));
+
+            SMW->SetIsChecked(
+                CurrentCharacterData.WeaponProficiencies.Contains(TEXT("Simple Melee Weapons")));
+            SRW->SetIsChecked(
+                CurrentCharacterData.WeaponProficiencies.Contains(TEXT("Simple Ranged Weapons")));
+            MMW->SetIsChecked(
+                CurrentCharacterData.WeaponProficiencies.Contains(TEXT("Martial Melee Weapons")));
+            MRW->SetIsChecked(
+                CurrentCharacterData.ArmourProficiencies.Contains(TEXT("Martial Ranged Weapons")));
+            LightArmour->SetIsChecked(
+                CurrentCharacterData.ArmourProficiencies.Contains(TEXT("Light Armour")));
+            MediumArmour->SetIsChecked(
+                CurrentCharacterData.ArmourProficiencies.Contains(TEXT("Medium Armour")));
+            HeavyArmour->SetIsChecked(
+                CurrentCharacterData.ArmourProficiencies.Contains(TEXT("Heavy Armour")));
+            Shields->SetIsChecked(
+                CurrentCharacterData.ArmourProficiencies.Contains(TEXT("Shields")));
+
+            ClassFeatureName = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_ClassFeatureName")));
+            ClassFeatureSource = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_ClassFeatureSource")));
+            ClassFeaturePage = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_ClassFeaturePage")));
+            ClassFeaturesScrollBox = Cast<UScrollBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("SB_ClassFeatures")));
+
+            SpeciesFeatureName = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_SpeciesFeatureName")));
+            SpeciesFeatureSource = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_SpeciesFeatureSource")));
+            SpeciesFeaturePage = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_SpeciesFeaturePage")));
+            SpeciesFeaturesScrollBox = Cast<UScrollBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("SB_SpeciesFeatures")));
+
+            FeatName = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_FeatsName")));
+            FeatSource = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_FeatsSource")));
+            FeatPage = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_FeatsPage")));
+            FeatsScrollBox = Cast<UScrollBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("SB_Feats")));
+            
+            //Spell references
+            SpellName = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_SpellName")));
+
+            SpellType = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_SpellType")));
+
+            SpellLevel = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_SpellLevel")));
+
+            SpellsScrollBox = Cast<UScrollBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("SB_SpellList")));
+
+            CopperPieces = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_Copper")));
+
+            SilverPieces = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_Silver")));
+
+            ElectrumPieces = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_Electrum")));
+
+            GoldPieces = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_Gold")));
+
+            PlatinumPieces = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_Platinum")));
+            RefreshCurrency();
+
+            ItemName = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_ItemName")));
+
+            ItemQuantity = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_ItemQuantity")));
+
+            ItemWeight = Cast<UEditableTextBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("TXT_ItemWeight")));
+
+            InventoryScrollBox = Cast<UScrollBox>(
+                CurrentWidget->GetWidgetFromName(TEXT("SB_InventoryList")));
+            RefreshInventory();
         }
     }
 }
@@ -943,6 +1095,57 @@ void AForgePlayerController::SaveCharacter()
     if (SpellAttackBonus)
         CurrentCharacterData.SpellAttackBonus = FCString::Atoi(*SpellAttackBonus->GetText().ToString());
 
+    CurrentCharacterData.WeaponProficiencies.Empty();
+    if (SMW->IsChecked()) 
+    {
+        CurrentCharacterData.WeaponProficiencies.Add(TEXT("Simple Melee Weapons"));
+    }
+    if (SRW->IsChecked())
+    {
+        CurrentCharacterData.WeaponProficiencies.Add(TEXT("Simple Ranged Weapons"));
+    }
+    if (MMW->IsChecked())
+    {
+        CurrentCharacterData.WeaponProficiencies.Add(TEXT("Martial Melee Weapons"));
+    }
+    if (MRW->IsChecked())
+    {
+        CurrentCharacterData.WeaponProficiencies.Add(TEXT("Martial Ranged Weapons"));
+    }
+
+    CurrentCharacterData.ArmourProficiencies.Empty();
+    if (LightArmour->IsChecked())
+    {
+        CurrentCharacterData.ArmourProficiencies.Add(TEXT("Light Armour"));
+    }
+    if (MediumArmour->IsChecked())
+    {
+        CurrentCharacterData.ArmourProficiencies.Add(TEXT("Medium Armour"));
+    }
+    if (HeavyArmour->IsChecked())
+    {
+        CurrentCharacterData.ArmourProficiencies.Add(TEXT("Heavy Armour"));
+    }
+    if (Shields->IsChecked())
+    {
+        CurrentCharacterData.ArmourProficiencies.Add(TEXT("Shields"));
+    }
+
+    if (CopperPieces)
+        CurrentCharacterData.CopperPieces = FCString::Atoi(*CopperPieces->GetText().ToString());
+
+    if (SilverPieces)
+        CurrentCharacterData.SilverPieces = FCString::Atoi(*SilverPieces->GetText().ToString());
+
+    if (ElectrumPieces)
+        CurrentCharacterData.ElectrumPieces = FCString::Atoi(*ElectrumPieces->GetText().ToString());
+
+    if (GoldPieces)
+        CurrentCharacterData.GoldPieces = FCString::Atoi(*GoldPieces->GetText().ToString());
+
+    if (PlatinumPieces)
+        CurrentCharacterData.PlatinumPieces = FCString::Atoi(*PlatinumPieces->GetText().ToString());
+
     // Validate Character Name
     if (CurrentCharacterData.CharacterName.TrimStartAndEnd().IsEmpty())
     {
@@ -962,6 +1165,286 @@ void AForgePlayerController::SaveCharacter()
         UE_LOG(LogTemp, Error, TEXT("Failed to save character: %s"), *ErrorMessage);
     }
 }
+
+void AForgePlayerController::RefreshClassFeatures()
+{
+    if (!ClassFeaturesScrollBox)
+        return;
+
+    ClassFeaturesScrollBox->ClearChildren();
+
+    for (const ForgeCharacterFeature& Feature : CurrentCharacterData.ClassFeatures)
+    {
+        UTextBlock* Entry = NewObject<UTextBlock>(this);
+
+        FString EntryText = FString::Printf(
+            TEXT("%s — %s, pg. %d"),
+            *Feature.Name,
+            *Feature.Source,
+            Feature.Page
+        );
+
+        Entry->SetText(FText::FromString(EntryText));
+        ClassFeaturesScrollBox->AddChild(Entry);
+    }
+}
+
+void AForgePlayerController::RefreshSpeciesFeatures()
+{
+    if (!SpeciesFeaturesScrollBox)
+        return;
+
+    SpeciesFeaturesScrollBox->ClearChildren();
+
+    for (const ForgeCharacterFeature& Feature : CurrentCharacterData.SpeciesFeatures)
+    {
+        UTextBlock* Entry = NewObject<UTextBlock>(this);
+
+        FString EntryText = FString::Printf(
+            TEXT("%s — %s, pg. %d"),
+            *Feature.Name,
+            *Feature.Source,
+            Feature.Page
+        );
+
+        Entry->SetText(FText::FromString(EntryText));
+        SpeciesFeaturesScrollBox->AddChild(Entry);
+    }
+}
+
+void AForgePlayerController::RefreshFeats()
+{
+    if (!FeatsScrollBox)
+        return;
+
+    FeatsScrollBox->ClearChildren();
+
+    for (const ForgeCharacterFeature& Feature : CurrentCharacterData.Feats)
+    {
+        UTextBlock* Entry = NewObject<UTextBlock>(this);
+
+        FString EntryText = FString::Printf(
+            TEXT("%s — %s, pg. %d"),
+            *Feature.Name,
+            *Feature.Source,
+            Feature.Page
+        );
+
+        Entry->SetText(FText::FromString(EntryText));
+        FeatsScrollBox->AddChild(Entry);
+    }
+}
+
+void AForgePlayerController::RefreshSpells()
+{
+    if (!SpellsScrollBox)
+        return;
+
+    SpellsScrollBox->ClearChildren();
+
+    TArray<ForgeCharacterSpell> SortedSpells = CurrentCharacterData.Spells;
+
+    SortedSpells.Sort([](const ForgeCharacterSpell& A, const ForgeCharacterSpell& B)
+        {
+            if (A.SpellLevel != B.SpellLevel)
+            {
+                return A.SpellLevel < B.SpellLevel;
+            }
+
+            return A.Name.Compare(B.Name, ESearchCase::IgnoreCase) < 0;
+        });
+
+    for (const ForgeCharacterSpell& Spell : SortedSpells)
+    {
+        UTextBlock* Entry = NewObject<UTextBlock>(this);
+
+        FString EntryText = FString::Printf(
+            TEXT("%s — %s (Level %d)"),
+            *Spell.Name,
+            *Spell.Type,
+            Spell.SpellLevel
+        );
+
+        Entry->SetText(FText::FromString(EntryText));
+        SpellsScrollBox->AddChild(Entry);
+    }
+}
+
+void AForgePlayerController::RefreshInventory()
+{
+    if (!InventoryScrollBox)
+        return;
+
+    InventoryScrollBox->ClearChildren();
+
+    for (const ForgeInventoryItem& Item : CurrentCharacterData.Inventory)
+    {
+        UTextBlock* ItemText = NewObject<UTextBlock>(this);
+
+        if (ItemText)
+        {
+            ItemText->SetText(FText::FromString(
+                FString::Printf(
+                    TEXT("%s  |  Quantity: %d  |  Weight: %.2f lbs"),
+                    *Item.ItemName,
+                    Item.Quantity,
+                    Item.Weight
+                )
+            ));
+
+            InventoryScrollBox->AddChild(ItemText);
+        }
+    }
+}
+
+void AForgePlayerController::RefreshCurrency()
+{
+    if (!CopperPieces || !SilverPieces || !ElectrumPieces ||
+        !GoldPieces || !PlatinumPieces)
+        return;
+
+    CopperPieces->SetText(FText::AsNumber(CurrentCharacterData.CopperPieces));
+    SilverPieces->SetText(FText::AsNumber(CurrentCharacterData.SilverPieces));
+    ElectrumPieces->SetText(FText::AsNumber(CurrentCharacterData.ElectrumPieces));
+    GoldPieces->SetText(FText::AsNumber(CurrentCharacterData.GoldPieces));
+    PlatinumPieces->SetText(FText::AsNumber(CurrentCharacterData.PlatinumPieces));
+}
+
+void AForgePlayerController::AddClassFeature()
+{
+    if (!ClassFeatureName || !ClassFeatureSource || !ClassFeaturePage)
+        return;
+
+    FString Name = ClassFeatureName->GetText().ToString();
+    FString Source = ClassFeatureSource->GetText().ToString();
+    int32 Page = FCString::Atoi(*ClassFeaturePage->GetText().ToString());
+
+    if (Name.IsEmpty() || Source.IsEmpty() || Page <= 0)
+        return;
+
+    ForgeCharacterFeature NewFeature;
+    NewFeature.Name = Name;
+    NewFeature.Source = Source;
+    NewFeature.Page = Page;
+
+    CurrentCharacterData.ClassFeatures.Add(NewFeature);
+
+    ClassFeatureName->SetText(FText::GetEmpty());
+    ClassFeatureSource->SetText(FText::GetEmpty());
+    ClassFeaturePage->SetText(FText::GetEmpty());
+
+    RefreshClassFeatures();
+}
+
+void AForgePlayerController::AddSpeciesFeature()
+{
+    if (!SpeciesFeatureName || !SpeciesFeatureSource || !SpeciesFeaturePage)
+        return;
+
+    FString Name = SpeciesFeatureName->GetText().ToString();
+    FString Source = SpeciesFeatureSource->GetText().ToString();
+    int32 Page = FCString::Atoi(*SpeciesFeaturePage->GetText().ToString());
+
+    if (Name.IsEmpty() || Source.IsEmpty() || Page <= 0)
+        return;
+
+    ForgeCharacterFeature NewFeature;
+    NewFeature.Name = Name;
+    NewFeature.Source = Source;
+    NewFeature.Page = Page;
+
+    CurrentCharacterData.SpeciesFeatures.Add(NewFeature);
+
+    SpeciesFeatureName->SetText(FText::GetEmpty());
+    SpeciesFeatureSource->SetText(FText::GetEmpty());
+    SpeciesFeaturePage->SetText(FText::GetEmpty());
+
+    RefreshSpeciesFeatures();
+}
+
+void AForgePlayerController::AddFeat()
+{
+    if (!FeatName || !FeatSource || !FeatPage)
+        return;
+
+    FString Name = FeatName->GetText().ToString();
+    FString Source = FeatSource->GetText().ToString();
+    int32 Page = FCString::Atoi(*FeatPage->GetText().ToString());
+
+    if (Name.IsEmpty() || Source.IsEmpty() || Page <= 0)
+        return;
+
+    ForgeCharacterFeature NewFeature;
+    NewFeature.Name = Name;
+    NewFeature.Source = Source;
+    NewFeature.Page = Page;
+
+    CurrentCharacterData.Feats.Add(NewFeature);
+
+    FeatName->SetText(FText::GetEmpty());
+    FeatSource->SetText(FText::GetEmpty());
+    FeatPage->SetText(FText::GetEmpty());
+
+    RefreshFeats();
+}
+
+void AForgePlayerController::AddSpell()
+{
+    if (!SpellName || !SpellType || !SpellLevel)
+        return;
+
+    FString Name = SpellName->GetText().ToString();
+    FString Type = SpellType->GetText().ToString();
+    FString LevelText = SpellLevel->GetText().ToString();
+
+    int32 SpellLevelValue= FCString::Atoi(*LevelText);
+
+    if (Name.IsEmpty() || Type.IsEmpty() || SpellLevelValue < 0 || SpellLevelValue > 9)
+        return;
+
+    ForgeCharacterSpell NewSpell;
+    NewSpell.Name = Name;
+    NewSpell.Type = Type;
+    NewSpell.SpellLevel = SpellLevelValue;
+
+    CurrentCharacterData.Spells.Add(NewSpell);
+
+    SpellName->SetText(FText::GetEmpty());
+    SpellType->SetText(FText::GetEmpty());
+    SpellLevel->SetText(FText::GetEmpty());
+
+    RefreshSpells();
+}
+
+void AForgePlayerController::AddInventoryItem()
+{
+    if (!ItemName || !ItemQuantity || !ItemWeight)
+        return;
+
+    FString Name = ItemName->GetText().ToString();
+    FString QuantityText = ItemQuantity->GetText().ToString();
+    FString WeightText = ItemWeight->GetText().ToString();
+
+    int32 QuantityValue = FCString::Atoi(*QuantityText);
+    float WeightValue = FCString::Atof(*WeightText);
+
+    if (Name.IsEmpty() || QuantityValue < 1 || WeightValue < 0.0f)
+        return;
+
+    ForgeInventoryItem NewItem;
+    NewItem.ItemName = Name;
+    NewItem.Quantity = QuantityValue;
+    NewItem.Weight = WeightValue;
+
+    CurrentCharacterData.Inventory.Add(NewItem);
+
+    ItemName->SetText(FText::GetEmpty());
+    ItemQuantity->SetText(FText::GetEmpty());
+    ItemWeight->SetText(FText::GetEmpty());
+
+    RefreshInventory();
+}
+
 void AForgePlayerController::OnCharacterEntrySelected(const FString& CharacterName)
 {
     SelectedCharacterName = CharacterName;
@@ -1048,6 +1531,23 @@ void AForgePlayerController::ShowOriginTab()
     UWidget* CombatPanel_1 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_1"));
     UWidget* CombatPanel_2 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_2"));
 
+    UWidget* FeaturePanel = CurrentWidget->GetWidgetFromName(TEXT("VB_ClassFeatures"));
+    UWidget* FeaturePanel_1 = CurrentWidget->GetWidgetFromName(TEXT("VB_SpeciesFeatures"));
+    UWidget* FeaturePanel_2 = CurrentWidget->GetWidgetFromName(TEXT("VB_Feats"));
+
+    UWidget* FeatureSB = CurrentWidget->GetWidgetFromName(TEXT("SB_ClassFeatures"));
+    UWidget* FeatureSB_1 = CurrentWidget->GetWidgetFromName(TEXT("SB_SpeciesFeatures"));
+    UWidget* FeatureSB_2 = CurrentWidget->GetWidgetFromName(TEXT("SB_Feats"));
+
+    UWidget* SpellTab = CurrentWidget->GetWidgetFromName(TEXT("VB_Spells"));
+    UWidget* SpellTab_1 = CurrentWidget->GetWidgetFromName(TEXT("SB_SpellList"));
+
+    UWidget* InventoryTab = CurrentWidget->GetWidgetFromName(TEXT("VB_Inventory"));
+    UWidget* InventoryScroll = CurrentWidget->GetWidgetFromName(TEXT("SB_InventoryList"));
+
+    UWidget* Currency = CurrentWidget->GetWidgetFromName(TEXT("VB_Currency"));
+
+
     if (OriginPanel)
     {
         OriginPanel->SetVisibility(ESlateVisibility::Visible);
@@ -1059,11 +1559,37 @@ void AForgePlayerController::ShowOriginTab()
     }
 
     if (CombatPanel)
-    {
         CombatPanel->SetVisibility(ESlateVisibility::Collapsed);
+
+    if (CombatPanel_1)
         CombatPanel_1->SetVisibility(ESlateVisibility::Collapsed);
+
+    if (CombatPanel_2)
         CombatPanel_2->SetVisibility(ESlateVisibility::Collapsed);
+
+    if (FeaturePanel) 
+    {
+        FeaturePanel->SetVisibility(ESlateVisibility::Collapsed);
+        FeaturePanel_1->SetVisibility(ESlateVisibility::Collapsed);
+        FeaturePanel_2->SetVisibility(ESlateVisibility::Collapsed);
+        FeatureSB->SetVisibility(ESlateVisibility::Collapsed);
+        FeatureSB_1->SetVisibility(ESlateVisibility::Collapsed);
+        FeatureSB_2->SetVisibility(ESlateVisibility::Collapsed);
     }
+
+    if (SpellTab) 
+    {
+        SpellTab->SetVisibility(ESlateVisibility::Collapsed);
+        SpellTab_1->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (InventoryTab)
+    {
+        InventoryTab->SetVisibility(ESlateVisibility::Collapsed);
+        InventoryScroll->SetVisibility(ESlateVisibility::Collapsed);
+        Currency->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
 }
 void AForgePlayerController::ShowAbilityScoresTab()
 {
@@ -1078,6 +1604,23 @@ void AForgePlayerController::ShowAbilityScoresTab()
     UWidget* CombatPanel_1 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_1"));
     UWidget* CombatPanel_2 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_2"));
 
+    UWidget* FeaturePanel = CurrentWidget->GetWidgetFromName(TEXT("VB_ClassFeatures"));
+    UWidget* FeaturePanel_1 = CurrentWidget->GetWidgetFromName(TEXT("VB_SpeciesFeatures"));
+    UWidget* FeaturePanel_2 = CurrentWidget->GetWidgetFromName(TEXT("VB_Feats"));
+
+    UWidget* FeatureSB = CurrentWidget->GetWidgetFromName(TEXT("SB_ClassFeatures"));
+    UWidget* FeatureSB_1 = CurrentWidget->GetWidgetFromName(TEXT("SB_SpeciesFeatures"));
+    UWidget* FeatureSB_2 = CurrentWidget->GetWidgetFromName(TEXT("SB_Feats"));
+
+    UWidget* SpellTab = CurrentWidget->GetWidgetFromName(TEXT("VB_Spells"));
+    UWidget* SpellTab_1 = CurrentWidget->GetWidgetFromName(TEXT("SB_SpellList"));
+
+    UWidget* InventoryTab = CurrentWidget->GetWidgetFromName(TEXT("VB_Inventory"));
+    UWidget* InventoryScroll = CurrentWidget->GetWidgetFromName(TEXT("SB_InventoryList"));
+
+    UWidget* Currency = CurrentWidget->GetWidgetFromName(TEXT("VB_Currency"));
+
+
     if (IdentityPanel)
     {
         IdentityPanel->SetVisibility(ESlateVisibility::Collapsed);
@@ -1089,10 +1632,35 @@ void AForgePlayerController::ShowAbilityScoresTab()
     }
 
     if (CombatPanel)
-    {
         CombatPanel->SetVisibility(ESlateVisibility::Collapsed);
+
+    if (CombatPanel_1)
         CombatPanel_1->SetVisibility(ESlateVisibility::Collapsed);
+
+    if (CombatPanel_2)
         CombatPanel_2->SetVisibility(ESlateVisibility::Collapsed);
+
+    if (FeaturePanel)
+    {
+        FeaturePanel->SetVisibility(ESlateVisibility::Collapsed);
+        FeaturePanel_1->SetVisibility(ESlateVisibility::Collapsed);
+        FeaturePanel_2->SetVisibility(ESlateVisibility::Collapsed);
+        FeatureSB->SetVisibility(ESlateVisibility::Collapsed);
+        FeatureSB_1->SetVisibility(ESlateVisibility::Collapsed);
+        FeatureSB_2->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (SpellTab)
+    {
+        SpellTab->SetVisibility(ESlateVisibility::Collapsed);
+        SpellTab_1->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (InventoryTab)
+    {
+        InventoryTab->SetVisibility(ESlateVisibility::Collapsed);
+        InventoryScroll->SetVisibility(ESlateVisibility::Collapsed);
+        Currency->SetVisibility(ESlateVisibility::Collapsed);
     }
 }
 void AForgePlayerController::ShowCombatTab()
@@ -1108,6 +1676,22 @@ void AForgePlayerController::ShowCombatTab()
     UWidget* CombatPanel_1 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_1"));
     UWidget* CombatPanel_2 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_2"));
 
+    UWidget* FeaturePanel = CurrentWidget->GetWidgetFromName(TEXT("VB_ClassFeatures"));
+    UWidget* FeaturePanel_1 = CurrentWidget->GetWidgetFromName(TEXT("VB_SpeciesFeatures"));
+    UWidget* FeaturePanel_2 = CurrentWidget->GetWidgetFromName(TEXT("VB_Feats"));
+
+    UWidget* FeatureSB = CurrentWidget->GetWidgetFromName(TEXT("SB_ClassFeatures"));
+    UWidget* FeatureSB_1 = CurrentWidget->GetWidgetFromName(TEXT("SB_SpeciesFeatures"));
+    UWidget* FeatureSB_2 = CurrentWidget->GetWidgetFromName(TEXT("SB_Feats"));
+
+    UWidget* SpellTab = CurrentWidget->GetWidgetFromName(TEXT("VB_Spells"));
+    UWidget* SpellTab_1 = CurrentWidget->GetWidgetFromName(TEXT("SB_SpellList"));
+
+    UWidget* InventoryTab = CurrentWidget->GetWidgetFromName(TEXT("VB_Inventory"));
+    UWidget* InventoryScroll = CurrentWidget->GetWidgetFromName(TEXT("SB_InventoryList"));
+
+    UWidget* Currency = CurrentWidget->GetWidgetFromName(TEXT("VB_Currency"));
+
     if (IdentityPanel)
     {
         IdentityPanel->SetVisibility(ESlateVisibility::Collapsed);
@@ -1118,15 +1702,261 @@ void AForgePlayerController::ShowCombatTab()
         AbilityScoresPanel->SetVisibility(ESlateVisibility::Collapsed);
     }
 
-    if (CombatPanel)    
-    {
+    if (CombatPanel)
         CombatPanel->SetVisibility(ESlateVisibility::Visible);
+
+    if (CombatPanel_1)
         CombatPanel_1->SetVisibility(ESlateVisibility::Visible);
+
+    if (CombatPanel_2)
         CombatPanel_2->SetVisibility(ESlateVisibility::Visible);
+
+    if (FeaturePanel)
+    {
+        FeaturePanel->SetVisibility(ESlateVisibility::Collapsed);
+        FeaturePanel_1->SetVisibility(ESlateVisibility::Collapsed);
+        FeaturePanel_2->SetVisibility(ESlateVisibility::Collapsed);
+        FeatureSB->SetVisibility(ESlateVisibility::Collapsed);
+        FeatureSB_1->SetVisibility(ESlateVisibility::Collapsed);
+        FeatureSB_2->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (SpellTab)
+    {
+        SpellTab->SetVisibility(ESlateVisibility::Collapsed);
+        SpellTab_1->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (InventoryTab)
+    {
+        InventoryTab->SetVisibility(ESlateVisibility::Collapsed);
+        InventoryScroll->SetVisibility(ESlateVisibility::Collapsed);
+        Currency->SetVisibility(ESlateVisibility::Collapsed);
     }
 }
 
+void AForgePlayerController::ShowFeaturesTab() 
+{
+    if (!CurrentWidget)
+    {
+        return;
+    }
 
+    UWidget* IdentityPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Origin"));
+    UWidget* AbilityScoresPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_AbilityScores"));
+    UWidget* CombatPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat"));
+    UWidget* CombatPanel_1 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_1"));
+    UWidget* CombatPanel_2 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_2"));
+
+    UWidget* FeaturePanel = CurrentWidget->GetWidgetFromName(TEXT("VB_ClassFeatures"));
+    UWidget* FeaturePanel_1 = CurrentWidget->GetWidgetFromName(TEXT("VB_SpeciesFeatures"));
+    UWidget* FeaturePanel_2 = CurrentWidget->GetWidgetFromName(TEXT("VB_Feats"));
+
+    UWidget* FeatureSB = CurrentWidget->GetWidgetFromName(TEXT("SB_ClassFeatures"));
+    UWidget* FeatureSB_1 = CurrentWidget->GetWidgetFromName(TEXT("SB_SpeciesFeatures"));
+    UWidget* FeatureSB_2 = CurrentWidget->GetWidgetFromName(TEXT("SB_Feats"));
+
+    UWidget* SpellTab = CurrentWidget->GetWidgetFromName(TEXT("VB_Spells"));
+    UWidget* SpellTab_1 = CurrentWidget->GetWidgetFromName(TEXT("SB_SpellList"));
+
+    UWidget* InventoryTab = CurrentWidget->GetWidgetFromName(TEXT("VB_Inventory"));
+    UWidget* InventoryScroll = CurrentWidget->GetWidgetFromName(TEXT("SB_InventoryList"));
+
+    UWidget* Currency = CurrentWidget->GetWidgetFromName(TEXT("VB_Currency"));
+
+    if (IdentityPanel)
+    {
+        IdentityPanel->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (AbilityScoresPanel)
+    {
+        AbilityScoresPanel->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (CombatPanel)
+        CombatPanel->SetVisibility(ESlateVisibility::Collapsed);
+
+    if (CombatPanel_1)
+        CombatPanel_1->SetVisibility(ESlateVisibility::Collapsed);
+
+    if (CombatPanel_2)
+        CombatPanel_2->SetVisibility(ESlateVisibility::Collapsed);
+
+    if (FeaturePanel)
+    {
+        FeaturePanel->SetVisibility(ESlateVisibility::Visible);
+        FeaturePanel_1->SetVisibility(ESlateVisibility::Visible);
+        FeaturePanel_2->SetVisibility(ESlateVisibility::Visible);
+        FeatureSB->SetVisibility(ESlateVisibility::Visible);
+        FeatureSB_1->SetVisibility(ESlateVisibility::Visible);
+        FeatureSB_2->SetVisibility(ESlateVisibility::Visible);
+    }
+
+    if (SpellTab)
+    {
+        SpellTab->SetVisibility(ESlateVisibility::Collapsed);
+        SpellTab_1->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (InventoryTab)
+    {
+        InventoryTab->SetVisibility(ESlateVisibility::Collapsed);
+        InventoryScroll->SetVisibility(ESlateVisibility::Collapsed);
+        Currency->SetVisibility(ESlateVisibility::Collapsed);
+    }
+    RefreshClassFeatures();
+    RefreshSpeciesFeatures();
+    RefreshFeats();
+}
+
+void AForgePlayerController::ShowInventoryTab()
+{
+    if (!CurrentWidget)
+    {
+        return;
+    }
+
+    UWidget* IdentityPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Origin"));
+    UWidget* AbilityScoresPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_AbilityScores"));
+    UWidget* CombatPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat"));
+    UWidget* CombatPanel_1 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_1"));
+    UWidget* CombatPanel_2 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_2"));
+
+    UWidget* FeaturePanel = CurrentWidget->GetWidgetFromName(TEXT("VB_ClassFeatures"));
+    UWidget* FeaturePanel_1 = CurrentWidget->GetWidgetFromName(TEXT("VB_SpeciesFeatures"));
+    UWidget* FeaturePanel_2 = CurrentWidget->GetWidgetFromName(TEXT("VB_Feats"));
+
+    UWidget* FeatureSB = CurrentWidget->GetWidgetFromName(TEXT("SB_ClassFeatures"));
+    UWidget* FeatureSB_1 = CurrentWidget->GetWidgetFromName(TEXT("SB_SpeciesFeatures"));
+    UWidget* FeatureSB_2 = CurrentWidget->GetWidgetFromName(TEXT("SB_Feats"));
+
+    UWidget* SpellTab = CurrentWidget->GetWidgetFromName(TEXT("VB_Spells"));
+    UWidget* SpellTab_1 = CurrentWidget->GetWidgetFromName(TEXT("SB_SpellList"));
+
+    UWidget* InventoryTab = CurrentWidget->GetWidgetFromName(TEXT("VB_Inventory"));
+    UWidget* InventoryScroll = CurrentWidget->GetWidgetFromName(TEXT("SB_InventoryList"));
+
+    UWidget* Currency = CurrentWidget->GetWidgetFromName(TEXT("VB_Currency"));
+
+    if (IdentityPanel)
+    {
+        IdentityPanel->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (AbilityScoresPanel)
+    {
+        AbilityScoresPanel->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (CombatPanel)
+        CombatPanel->SetVisibility(ESlateVisibility::Collapsed);
+
+    if (CombatPanel_1)
+        CombatPanel_1->SetVisibility(ESlateVisibility::Collapsed);
+
+    if (CombatPanel_2)
+        CombatPanel_2->SetVisibility(ESlateVisibility::Collapsed);
+
+    if (FeaturePanel)
+    {
+        FeaturePanel->SetVisibility(ESlateVisibility::Collapsed);
+        FeaturePanel_1->SetVisibility(ESlateVisibility::Collapsed);
+        FeaturePanel_2->SetVisibility(ESlateVisibility::Collapsed);
+        FeatureSB->SetVisibility(ESlateVisibility::Collapsed);
+        FeatureSB_1->SetVisibility(ESlateVisibility::Collapsed);
+        FeatureSB_2->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (SpellTab)
+    {
+        SpellTab->SetVisibility(ESlateVisibility::Collapsed);
+        SpellTab_1->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (InventoryTab) 
+    {
+        InventoryTab->SetVisibility(ESlateVisibility::Visible);
+        InventoryScroll->SetVisibility(ESlateVisibility::Visible);
+        Currency->SetVisibility(ESlateVisibility::Visible);
+    }
+    RefreshInventory();
+    
+}
+
+void AForgePlayerController::ShowSpellTab()
+{
+    if (!CurrentWidget)
+    {
+        return;
+    }
+
+    UWidget* IdentityPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Origin"));
+    UWidget* AbilityScoresPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_AbilityScores"));
+    UWidget* CombatPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat"));
+    UWidget* CombatPanel_1 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_1"));
+    UWidget* CombatPanel_2 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_2"));
+
+    UWidget* FeaturePanel = CurrentWidget->GetWidgetFromName(TEXT("VB_ClassFeatures"));
+    UWidget* FeaturePanel_1 = CurrentWidget->GetWidgetFromName(TEXT("VB_SpeciesFeatures"));
+    UWidget* FeaturePanel_2 = CurrentWidget->GetWidgetFromName(TEXT("VB_Feats"));
+
+    UWidget* FeatureSB = CurrentWidget->GetWidgetFromName(TEXT("SB_ClassFeatures"));
+    UWidget* FeatureSB_1 = CurrentWidget->GetWidgetFromName(TEXT("SB_SpeciesFeatures"));
+    UWidget* FeatureSB_2 = CurrentWidget->GetWidgetFromName(TEXT("SB_Feats"));
+
+    UWidget* SpellTab = CurrentWidget->GetWidgetFromName(TEXT("VB_Spells"));
+    UWidget* SpellTab_1 = CurrentWidget->GetWidgetFromName(TEXT("SB_SpellList"));
+
+    UWidget* InventoryTab = CurrentWidget->GetWidgetFromName(TEXT("VB_Inventory"));
+    UWidget* InventoryScroll = CurrentWidget->GetWidgetFromName(TEXT("SB_InventoryList"));
+
+    UWidget* Currency = CurrentWidget->GetWidgetFromName(TEXT("VB_Currency"));
+
+    if (IdentityPanel)
+    {
+        IdentityPanel->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (AbilityScoresPanel)
+    {
+        AbilityScoresPanel->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (CombatPanel)
+        CombatPanel->SetVisibility(ESlateVisibility::Collapsed);
+
+    if (CombatPanel_1)
+        CombatPanel_1->SetVisibility(ESlateVisibility::Collapsed);
+
+    if (CombatPanel_2)
+        CombatPanel_2->SetVisibility(ESlateVisibility::Collapsed);
+        CombatPanel_2->SetVisibility(ESlateVisibility::Collapsed);
+
+    if (FeaturePanel)
+    {
+        FeaturePanel->SetVisibility(ESlateVisibility::Collapsed);
+        FeaturePanel_1->SetVisibility(ESlateVisibility::Collapsed);
+        FeaturePanel_2->SetVisibility(ESlateVisibility::Collapsed);
+        FeatureSB->SetVisibility(ESlateVisibility::Collapsed);
+        FeatureSB_1->SetVisibility(ESlateVisibility::Collapsed);
+        FeatureSB_2->SetVisibility(ESlateVisibility::Collapsed);
+    }
+
+    if (SpellTab)
+    {
+        SpellTab->SetVisibility(ESlateVisibility::Visible);
+        SpellTab_1->SetVisibility(ESlateVisibility::Visible);
+    }
+
+    if (InventoryTab)
+    {
+        InventoryTab->SetVisibility(ESlateVisibility::Collapsed);
+        InventoryScroll->SetVisibility(ESlateVisibility::Collapsed);
+        Currency->SetVisibility(ESlateVisibility::Collapsed);
+    }
+    RefreshSpells();
+}
 void AForgePlayerController::UpdateAbilityScore(
     const FText& NewText,
     const FString& AbilityName)

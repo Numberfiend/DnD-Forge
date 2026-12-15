@@ -7,6 +7,7 @@
 #include "Components/EditableTextBox.h"
 #include "Components/TextBlock.h"
 #include "Components/CheckBox.h"
+#include "Components/ScrollBox.h"
 #include "Camera/CameraActor.h"
 #include "ForgePlayerController.generated.h"
 
@@ -113,10 +114,12 @@ private:
     void ShowAbilityScoresTab();
     UFUNCTION()
     void ShowCombatTab();
-    //UFUNCTION()
-    //void ShowFeaturesTab();
-    //UFUNCTION()
-   // void ShowInventoryTab();
+    UFUNCTION()
+    void ShowFeaturesTab();
+    UFUNCTION()
+    void ShowSpellTab();
+    UFUNCTION()
+    void ShowInventoryTab();
 
     void UpdateAbilityScore(const FText& NewText, const FString& AbilityName);
 
@@ -187,6 +190,115 @@ private:
     UEditableTextBox* SpellSaveDC;
     UPROPERTY()
     UEditableTextBox* SpellAttackBonus;
+
+    //Weapon Prof Checkboxes
+    UPROPERTY()
+    UCheckBox* SMW;
+    UPROPERTY()
+    UCheckBox* SRW;
+    UPROPERTY()
+    UCheckBox* MMW;
+    UPROPERTY()
+    UCheckBox* MRW;
+    //Armour Prof Checkboxes
+    UPROPERTY()
+    UCheckBox* LightArmour;
+    UPROPERTY()
+    UCheckBox* MediumArmour;
+    UPROPERTY()
+    UCheckBox* HeavyArmour;
+    UPROPERTY()
+    UCheckBox* Shields;
+
+    //Class/Species/Feats Inputs
+    UPROPERTY()
+    UEditableTextBox* ClassFeatureName;
+    UPROPERTY()
+    UEditableTextBox* ClassFeatureSource;
+    UPROPERTY()
+    UEditableTextBox* ClassFeaturePage;
+    UPROPERTY()
+    UEditableTextBox* SpeciesFeatureName;
+    UPROPERTY()
+    UEditableTextBox* SpeciesFeatureSource;
+    UPROPERTY()
+    UEditableTextBox* SpeciesFeaturePage;
+    UPROPERTY()
+    UEditableTextBox* FeatName;
+    UPROPERTY()
+    UEditableTextBox* FeatSource;
+    UPROPERTY()
+    UEditableTextBox* FeatPage;
+
+    //Feature Scroll Boxes
+    UPROPERTY()
+    UScrollBox* ClassFeaturesScrollBox;
+    UPROPERTY()
+    UScrollBox* SpeciesFeaturesScrollBox;
+    UPROPERTY()
+    UScrollBox* FeatsScrollBox;
+
+    //Add feature functions
+    UFUNCTION()
+    void AddClassFeature();
+    UFUNCTION()
+    void AddSpeciesFeature();
+    UFUNCTION()
+    void AddFeat();
+
+    //Scroll box functions
+    
+    void RefreshClassFeatures();
+   
+    void RefreshSpeciesFeatures();
+   
+    void RefreshFeats();
+
+    //SpellInputs
+    UPROPERTY()
+    UEditableTextBox* SpellName;
+    UPROPERTY()
+    UEditableTextBox* SpellType;
+    UPROPERTY()
+    UEditableTextBox* SpellLevel;
+
+    //Spell scroll box
+    UPROPERTY()
+    UScrollBox* SpellsScrollBox;
+
+    //Spell functions
+    UFUNCTION()
+    void AddSpell();
+    void RefreshSpells();
+
+    //Currency input fields
+    UPROPERTY()
+    UEditableTextBox* CopperPieces;
+    UPROPERTY()
+    UEditableTextBox* SilverPieces;
+    UPROPERTY()
+    UEditableTextBox* ElectrumPieces;
+    UPROPERTY()
+    UEditableTextBox* GoldPieces;
+    UPROPERTY()
+    UEditableTextBox* PlatinumPieces;
+
+    void RefreshCurrency();
+
+    UPROPERTY()
+    UEditableTextBox* ItemName;
+    UPROPERTY()
+    UEditableTextBox* ItemQuantity;
+    UPROPERTY()
+    UEditableTextBox* ItemWeight;
+    UPROPERTY()
+    UScrollBox* InventoryScrollBox;
+
+    UFUNCTION()
+    void AddInventoryItem();
+    void RefreshInventory();
+
+
     UFUNCTION()
     void OnStrengthChanged(const FText& NewText);
 

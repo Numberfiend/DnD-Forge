@@ -13,6 +13,12 @@ struct DNDFORGE_API ForgeCharacterFeature
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Feature")
     FString Description;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Feature")
+    FString Source;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Feature")
+    int32 Page = 0;
 };
 
 USTRUCT(BlueprintType)
@@ -22,6 +28,9 @@ struct DNDFORGE_API ForgeCharacterSpell
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spell")
     FString Name;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spell")
+    FString Type;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Spell")
     FString Description;
@@ -47,11 +56,6 @@ struct DNDFORGE_API ForgeInventoryItem
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Inventory")
     float Weight = 0.0f;
 
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Inventory")
-    FString ItemType;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Inventory")
-    bool bEquipped = false;
 };
 
 USTRUCT(BlueprintType)
