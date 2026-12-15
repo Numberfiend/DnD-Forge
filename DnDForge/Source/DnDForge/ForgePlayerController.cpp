@@ -1045,6 +1045,8 @@ void AForgePlayerController::ShowOriginTab()
     UWidget* OriginPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Origin"));
     UWidget* AbilityScoresPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_AbilityScores"));
     UWidget* CombatPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat"));
+    UWidget* CombatPanel_1 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_1"));
+    UWidget* CombatPanel_2 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_2"));
 
     if (OriginPanel)
     {
@@ -1059,6 +1061,8 @@ void AForgePlayerController::ShowOriginTab()
     if (CombatPanel)
     {
         CombatPanel->SetVisibility(ESlateVisibility::Collapsed);
+        CombatPanel_1->SetVisibility(ESlateVisibility::Collapsed);
+        CombatPanel_2->SetVisibility(ESlateVisibility::Collapsed);
     }
 }
 void AForgePlayerController::ShowAbilityScoresTab()
@@ -1071,6 +1075,8 @@ void AForgePlayerController::ShowAbilityScoresTab()
     UWidget* IdentityPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Origin"));
     UWidget* AbilityScoresPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_AbilityScores"));
     UWidget* CombatPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat"));
+    UWidget* CombatPanel_1 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_1"));
+    UWidget* CombatPanel_2 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_2"));
 
     if (IdentityPanel)
     {
@@ -1085,6 +1091,8 @@ void AForgePlayerController::ShowAbilityScoresTab()
     if (CombatPanel)
     {
         CombatPanel->SetVisibility(ESlateVisibility::Collapsed);
+        CombatPanel_1->SetVisibility(ESlateVisibility::Collapsed);
+        CombatPanel_2->SetVisibility(ESlateVisibility::Collapsed);
     }
 }
 void AForgePlayerController::ShowCombatTab()
@@ -1097,6 +1105,8 @@ void AForgePlayerController::ShowCombatTab()
     UWidget* IdentityPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Origin"));
     UWidget* AbilityScoresPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_AbilityScores"));
     UWidget* CombatPanel = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat"));
+    UWidget* CombatPanel_1 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_1"));
+    UWidget* CombatPanel_2 = CurrentWidget->GetWidgetFromName(TEXT("VB_Combat_2"));
 
     if (IdentityPanel)
     {
@@ -1111,6 +1121,8 @@ void AForgePlayerController::ShowCombatTab()
     if (CombatPanel)    
     {
         CombatPanel->SetVisibility(ESlateVisibility::Visible);
+        CombatPanel_1->SetVisibility(ESlateVisibility::Visible);
+        CombatPanel_2->SetVisibility(ESlateVisibility::Visible);
     }
 }
 
