@@ -8,7 +8,7 @@
 void UForgeCharacterEntryWidget::NativeConstruct()
 {
     Super::NativeConstruct();
-
+    SetSelected(false);
     if (BTN_SelectCharacter)
     {
         BTN_SelectCharacter->OnClicked.AddDynamic(
@@ -32,4 +32,27 @@ void UForgeCharacterEntryWidget::HandleSelection()
 {
     
     OnCharacterSelected.Broadcast(CharacterName);
+}
+
+void UForgeCharacterEntryWidget::SetSelected(bool bSelected)
+{
+    if (!BTN_SelectCharacter)
+        return;
+
+    FButtonStyle ButtonStyle = BTN_SelectCharacter->GetStyle();
+
+    FSlateColor SelectedSlateColor(
+        bSelected ? SelectedColor : NormalColor
+    );
+
+    ButtonStyle.SetNormal(FSlateBrush());
+    ButtonStyle.Normal.TintColor = SelectedSlateColor;
+
+    ButtonStyle.SetHovered(FSlateBrush());
+    ButtonStyle.Hovered.TintColor = SelectedSlateColor;
+
+    ButtonStyle.SetPressed(FSlateBrush());
+    ButtonStyle.Pressed.TintColor = SelectedSlateColor;
+
+    BTN_SelectCharacter->SetStyle(ButtonStyle);
 }

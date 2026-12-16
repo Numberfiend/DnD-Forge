@@ -275,6 +275,8 @@ void AForgePlayerController::SetCurrentWidget(
             {
                 AddItemButton->OnClicked.AddDynamic(
                     this, &AForgePlayerController::AddInventoryItem);
+                UE_LOG(LogTemp, Error, TEXT("Okay we are trying to add an item"));
+                
             }
         }
 
@@ -428,7 +430,7 @@ void AForgePlayerController::SetCurrentWidget(
                     this, &AForgePlayerController::OnSubclassChanged);
             }
 
-
+            ShowOriginTab();
 
             //test test test
             if (UEditableTextBox* NameTextBox =
@@ -1153,6 +1155,18 @@ void AForgePlayerController::SaveCharacter()
         return;
     }
 
+    for (const ForgeInventoryItem& Item : CurrentCharacterData.Inventory)
+    {
+        UE_LOG(
+            LogTemp,
+            Warning,
+            TEXT("Saving Item: %s | Quantity: %d | Weight: %.2f"),
+            *Item.ItemName,
+            Item.Quantity,
+            Item.Weight
+        );
+    }
+
     // Save Character
     FString ErrorMessage;
 
@@ -1438,6 +1452,14 @@ void AForgePlayerController::AddInventoryItem()
 
     CurrentCharacterData.Inventory.Add(NewItem);
 
+    UE_LOG(
+        LogTemp,
+        Warning,
+        TEXT("Inventory now contains %d items. Added: %s"),
+        CurrentCharacterData.Inventory.Num(),
+        *NewItem.ItemName
+    );
+
     ItemName->SetText(FText::GetEmpty());
     ItemQuantity->SetText(FText::GetEmpty());
     ItemWeight->SetText(FText::GetEmpty());
@@ -1447,7 +1469,34 @@ void AForgePlayerController::AddInventoryItem()
 
 void AForgePlayerController::OnCharacterEntrySelected(const FString& CharacterName)
 {
+    // Deselect the previously selected character
+    if (SelectedCharacterEntry)
+    {
+        SelectedCharacterEntry->SetSelected(false);
+    }
+
     SelectedCharacterName = CharacterName;
+
+    // Find the newly selected entry
+    if (UUserWidget* Widget = CurrentWidget)
+    {
+        if (UUniformGridPanel* CharacterList = Cast<UUniformGridPanel>(
+            Widget->GetWidgetFromName(TEXT("UGP_CharacterList"))))
+        {
+            for (UWidget* Child : CharacterList->GetAllChildren())
+            {
+                UForgeCharacterEntryWidget* Entry =
+                    Cast<UForgeCharacterEntryWidget>(Child);
+
+                if (Entry && Entry->GetCharacterName() == CharacterName)
+                {
+                    SelectedCharacterEntry = Entry;
+                    SelectedCharacterEntry->SetSelected(true);
+                    break;
+                }
+            }
+        }
+    }
 
     UE_LOG(
         LogTemp,
@@ -1455,6 +1504,7 @@ void AForgePlayerController::OnCharacterEntrySelected(const FString& CharacterNa
         TEXT("Selected Character: %s"),
         *SelectedCharacterName
     );
+
 }
 void AForgePlayerController::LoadSelectedCharacter()
 {

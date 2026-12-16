@@ -23,6 +23,8 @@ class DNDFORGE_API UForgeCharacterEntryWidget : public UUserWidget
 public:
 
     void SetCharacterName(const FString& NewName);
+    
+    void SetSelected(bool bSelected);
 
     FString GetCharacterName() const { return CharacterName; }
 
@@ -35,6 +37,12 @@ protected:
 
     UPROPERTY(meta = (BindWidget))
     UButton* BTN_SelectCharacter;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
+    FLinearColor SelectedColor = FLinearColor(0.8f, 0.55f, 0.1f, 1.0f);
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character")
+    FLinearColor NormalColor = FLinearColor(0.12f, 0.12f, 0.12f, 1.0f);
 
     UPROPERTY(meta = (BindWidget))
     UTextBlock* TXT_CharacterName;

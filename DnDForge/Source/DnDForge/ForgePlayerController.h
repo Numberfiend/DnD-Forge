@@ -12,6 +12,7 @@
 #include "ForgePlayerController.generated.h"
 
 class UUserWidget;
+class UForgeCharacterEntryWidget;
 
 UCLASS()
 class DNDFORGE_API AForgePlayerController : public APlayerController
@@ -43,6 +44,9 @@ public:
  
     UFUNCTION()
     void OnCharacterEntrySelected(const FString& CharacterName);
+
+    UPROPERTY()
+    UForgeCharacterEntryWidget* SelectedCharacterEntry;
 
 protected:
 
