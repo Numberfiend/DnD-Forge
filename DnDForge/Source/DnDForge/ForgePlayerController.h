@@ -46,7 +46,7 @@ public:
     void OnCharacterEntrySelected(const FString& CharacterName);
 
     UPROPERTY()
-    UForgeCharacterEntryWidget* SelectedCharacterEntry;
+    TObjectPtr<UForgeCharacterEntryWidget> SelectedCharacterEntry = nullptr;
 
 protected:
 
