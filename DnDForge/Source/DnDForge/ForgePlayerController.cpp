@@ -8,7 +8,6 @@
 #include "Components/TextBlock.h"
 #include "Components/CheckBox.h"
 #include "Components/ComboBoxString.h"
-#include "Components/ScrollBox.h"
 #include "Blueprint/UserWidget.h"
 #include "Components/Button.h"
 #include "LevelSequencePlayer.h"
@@ -247,38 +246,7 @@ void AForgePlayerController::SetCurrentWidget(
                     &AForgePlayerController::ShowLoadCharacter
                 );
             }
-            if (UButton* AddClassFeatureButton =
-                Cast<UButton>(CurrentWidget->GetWidgetFromName(TEXT("BTN_AddClassFeature"))))
-            {
-                AddClassFeatureButton->OnClicked.AddDynamic(this, &AForgePlayerController::AddClassFeature);
-            }
 
-            if (UButton* AddSpeciesFeatureButton =
-                Cast<UButton>(CurrentWidget->GetWidgetFromName(TEXT("BTN_AddSpeciesFeature"))))
-            {
-                AddSpeciesFeatureButton->OnClicked.AddDynamic(this, &AForgePlayerController::AddSpeciesFeature);
-            }
-
-            if (UButton* AddFeatButton =
-                Cast<UButton>(CurrentWidget->GetWidgetFromName(TEXT("BTN_AddFeat"))))
-            {
-                AddFeatButton->OnClicked.AddDynamic(this, &AForgePlayerController::AddFeat);
-            }
-
-            if (UButton* AddSpellButton =
-                Cast<UButton>(CurrentWidget->GetWidgetFromName(TEXT("BTN_AddSpell"))))
-            {
-                AddSpellButton->OnClicked.AddDynamic(this, &AForgePlayerController::AddSpell);
-            }
-
-            if (UButton* AddItemButton = Cast<UButton>(
-                CurrentWidget->GetWidgetFromName(TEXT("BTN_AddItem"))))
-            {
-                AddItemButton->OnClicked.AddDynamic(
-                    this, &AForgePlayerController::AddInventoryItem);
-                UE_LOG(LogTemp, Error, TEXT("Okay we are trying to add an item"));
-                
-            }
         }
 
         // Load Character Back button
@@ -365,6 +333,7 @@ void AForgePlayerController::SetCurrentWidget(
                 Cast<UForgeCharacterEditorWidget>(CurrentWidget))
             {
                 CharacterEditor->SetCharacterData(CurrentCharacterData);
+                CharacterEditor->RefreshIdentity();
             }
 
             // Species dropdown
@@ -404,72 +373,7 @@ void AForgePlayerController::SetCurrentWidget(
                 ClassCombo->AddOption(TEXT("Warlock"));
                 ClassCombo->AddOption(TEXT("Wizard"));
             }
-            if (UEditableTextBox* NameTextBox =
-                Cast<UEditableTextBox>(CurrentWidget->GetWidgetFromName(TEXT("TXT_CharacterName"))))
-            {
-                NameTextBox->OnTextChanged.AddDynamic(
-                    this, &AForgePlayerController::OnCharacterNameChanged);
-            }
-            if (UComboBoxString* SpeciesCombo =
-                Cast<UComboBoxString>(CurrentWidget->GetWidgetFromName(TEXT("CMB_Species"))))
-            {
-                SpeciesCombo->OnSelectionChanged.AddDynamic(
-                    this, &AForgePlayerController::OnSpeciesChanged);
-            }
-            if (UComboBoxString* ClassCombo =
-                Cast<UComboBoxString>(CurrentWidget->GetWidgetFromName(TEXT("CMB_Class"))))
-            {
-                ClassCombo->OnSelectionChanged.AddDynamic(
-                    this, &AForgePlayerController::OnClassChanged);
-            }
-            if (UEditableTextBox* BackgroundTextBox =
-                Cast<UEditableTextBox>(CurrentWidget->GetWidgetFromName(TEXT("TXT_Background"))))
-            {
-                BackgroundTextBox->OnTextChanged.AddDynamic(
-                    this, &AForgePlayerController::OnBackgroundChanged);
-            }
-
-            // Subclass
-            if (UEditableTextBox* SubclassTextBox =
-                Cast<UEditableTextBox>(CurrentWidget->GetWidgetFromName(TEXT("TXT_Subclass"))))
-            {
-                SubclassTextBox->OnTextChanged.AddDynamic(
-                    this, &AForgePlayerController::OnSubclassChanged);
-            }
-
-          
-
-            //test test test
-            if (UEditableTextBox* NameTextBox =
-                Cast<UEditableTextBox>(CurrentWidget->GetWidgetFromName(TEXT("TXT_CharacterName"))))
-            {
-                NameTextBox->SetText(FText::FromString(CurrentCharacterData.CharacterName));
-            }
-
-            if (UComboBoxString* SpeciesCombo =
-                Cast<UComboBoxString>(CurrentWidget->GetWidgetFromName(TEXT("CMB_Species"))))
-            {
-                SpeciesCombo->SetSelectedOption(CurrentCharacterData.Species);
-            }
-
-            if (UComboBoxString* ClassCombo =
-                Cast<UComboBoxString>(CurrentWidget->GetWidgetFromName(TEXT("CMB_Class"))))
-            {
-                ClassCombo->SetSelectedOption(CurrentCharacterData.Class);
-            }
-
-            if (UEditableTextBox* BackgroundTextBox =
-                Cast<UEditableTextBox>(CurrentWidget->GetWidgetFromName(TEXT("TXT_Background"))))
-            {
-                BackgroundTextBox->SetText(FText::FromString(CurrentCharacterData.Background));
-            }
-
-            if (UEditableTextBox* SubclassTextBox =
-                Cast<UEditableTextBox>(CurrentWidget->GetWidgetFromName(TEXT("TXT_Subclass"))))
-            {
-                SubclassTextBox->SetText(FText::FromString(CurrentCharacterData.Subclass));
-            }
-            
+           
 
             StrengthTextBox = Cast<UEditableTextBox>(
                 CurrentWidget->GetWidgetFromName(TEXT("TXT_Strength"))
@@ -695,7 +599,7 @@ void AForgePlayerController::SetCurrentWidget(
             MMW->SetIsChecked(
                 CurrentCharacterData.WeaponProficiencies.Contains(TEXT("Martial Melee Weapons")));
             MRW->SetIsChecked(
-                CurrentCharacterData.ArmourProficiencies.Contains(TEXT("Martial Ranged Weapons")));
+                CurrentCharacterData.WeaponProficiencies.Contains(TEXT("Martial Ranged Weapons")));
             LightArmour->SetIsChecked(
                 CurrentCharacterData.ArmourProficiencies.Contains(TEXT("Light Armour")));
             MediumArmour->SetIsChecked(
@@ -705,58 +609,7 @@ void AForgePlayerController::SetCurrentWidget(
             Shields->SetIsChecked(
                 CurrentCharacterData.ArmourProficiencies.Contains(TEXT("Shields")));
 
-            ClassFeatureName = Cast<UEditableTextBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("TXT_ClassFeatureName")));
-            ClassFeatureSource = Cast<UEditableTextBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("TXT_ClassFeatureSource")));
-            ClassFeaturePage = Cast<UEditableTextBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("TXT_ClassFeaturePage")));
-            ClassFeaturesScrollBox = Cast<UScrollBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("SB_ClassFeatures")));
-
-            SpeciesFeatureName = Cast<UEditableTextBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("TXT_SpeciesFeatureName")));
-            SpeciesFeatureSource = Cast<UEditableTextBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("TXT_SpeciesFeatureSource")));
-            SpeciesFeaturePage = Cast<UEditableTextBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("TXT_SpeciesFeaturePage")));
-            SpeciesFeaturesScrollBox = Cast<UScrollBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("SB_SpeciesFeatures")));
-
-            FeatName = Cast<UEditableTextBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("TXT_FeatsName")));
-            FeatSource = Cast<UEditableTextBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("TXT_FeatsSource")));
-            FeatPage = Cast<UEditableTextBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("TXT_FeatsPage")));
-            FeatsScrollBox = Cast<UScrollBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("SB_Feats")));
-            
-            //Spell references
-            SpellName = Cast<UEditableTextBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("TXT_SpellName")));
-
-            SpellType = Cast<UEditableTextBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("TXT_SpellType")));
-
-            SpellLevel = Cast<UEditableTextBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("TXT_SpellLevel")));
-
-            SpellsScrollBox = Cast<UScrollBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("SB_SpellList")));
            
-            ItemName = Cast<UEditableTextBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("TXT_ItemName")));
-
-            ItemQuantity = Cast<UEditableTextBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("TXT_ItemQuantity")));
-
-            ItemWeight = Cast<UEditableTextBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("TXT_ItemWeight")));
-
-            InventoryScrollBox = Cast<UScrollBox>(
-                CurrentWidget->GetWidgetFromName(TEXT("SB_InventoryList")));
-
             if (UForgeCharacterEditorWidget* CharacterEditor =
                 Cast<UForgeCharacterEditorWidget>(CurrentWidget))
             {
@@ -910,33 +763,6 @@ void AForgePlayerController::ReturnToWorkshop()
     SetCurrentWidget(CharacterWorkshopClass);
 }
 
-void AForgePlayerController::OnCharacterNameChanged(const FText& NewText)
-{
-    CurrentCharacterData.CharacterName = NewText.ToString();
-}
-
-void AForgePlayerController::OnSpeciesChanged(
-    FString SelectedItem,
-    ESelectInfo::Type SelectionType)
-{
-    CurrentCharacterData.Species = SelectedItem;
-}
-
-void AForgePlayerController::OnClassChanged(
-    FString SelectedItem,
-    ESelectInfo::Type SelectionType)
-{
-    CurrentCharacterData.Class = SelectedItem;
-}
-void AForgePlayerController::OnBackgroundChanged(const FText& NewText)
-{
-    CurrentCharacterData.Background = NewText.ToString();
-}
-
-void AForgePlayerController::OnSubclassChanged(const FText& NewText)
-{
-    CurrentCharacterData.Subclass = NewText.ToString();
-}
 void AForgePlayerController::SaveCharacter()
 {
    
@@ -1092,20 +918,6 @@ void AForgePlayerController::SaveCharacter()
         CurrentCharacterData.ArmourProficiencies.Add(TEXT("Shields"));
     }
 
-    if (CopperPieces)
-        CurrentCharacterData.CopperPieces = FCString::Atoi(*CopperPieces->GetText().ToString());
-
-    if (SilverPieces)
-        CurrentCharacterData.SilverPieces = FCString::Atoi(*SilverPieces->GetText().ToString());
-
-    if (ElectrumPieces)
-        CurrentCharacterData.ElectrumPieces = FCString::Atoi(*ElectrumPieces->GetText().ToString());
-
-    if (GoldPieces)
-        CurrentCharacterData.GoldPieces = FCString::Atoi(*GoldPieces->GetText().ToString());
-
-    if (PlatinumPieces)
-        CurrentCharacterData.PlatinumPieces = FCString::Atoi(*PlatinumPieces->GetText().ToString());
 
     // Validate Character Name
     if (CurrentCharacterData.CharacterName.TrimStartAndEnd().IsEmpty())
@@ -1114,22 +926,31 @@ void AForgePlayerController::SaveCharacter()
         return;
     }
 
-    for (const ForgeInventoryItem& Item : CurrentCharacterData.Inventory)
-    {
-        UE_LOG(
-            LogTemp,
-            Warning,
-            TEXT("Saving Item: %s | Quantity: %d | Weight: %.2f"),
-            *Item.ItemName,
-            Item.Quantity,
-            Item.Weight
-        );
-    }
-
     if (UForgeCharacterEditorWidget* CharacterEditor =
         Cast<UForgeCharacterEditorWidget>(CurrentWidget))
     {
-        CharacterEditor->SetCharacterData(CurrentCharacterData);
+        CharacterEditor->UpdateCurrencyFromUI();
+
+        const ForgeCharacterData& EditorData =
+            CharacterEditor->GetCharacterData();
+
+        CurrentCharacterData.CharacterName = EditorData.CharacterName;
+        CurrentCharacterData.Species = EditorData.Species;
+        CurrentCharacterData.Class = EditorData.Class;
+        CurrentCharacterData.Background = EditorData.Background;
+        CurrentCharacterData.Subclass = EditorData.Subclass;
+
+        CurrentCharacterData.ClassFeatures = EditorData.ClassFeatures;
+        CurrentCharacterData.SpeciesFeatures = EditorData.SpeciesFeatures;
+        CurrentCharacterData.Feats = EditorData.Feats;
+        CurrentCharacterData.Spells = EditorData.Spells;
+        CurrentCharacterData.Inventory = EditorData.Inventory;
+
+        CurrentCharacterData.CopperPieces = EditorData.CopperPieces;
+        CurrentCharacterData.SilverPieces = EditorData.SilverPieces;
+        CurrentCharacterData.ElectrumPieces = EditorData.ElectrumPieces;
+        CurrentCharacterData.GoldPieces = EditorData.GoldPieces;
+        CurrentCharacterData.PlatinumPieces = EditorData.PlatinumPieces;
     }
 
     // Save Character
@@ -1142,176 +963,6 @@ void AForgePlayerController::SaveCharacter()
     else
     {
         UE_LOG(LogTemp, Error, TEXT("Failed to save character: %s"), *ErrorMessage);
-    }
-}
-
-
-
-void AForgePlayerController::AddClassFeature()
-{
-    if (!ClassFeatureName || !ClassFeatureSource || !ClassFeaturePage)
-        return;
-
-    FString Name = ClassFeatureName->GetText().ToString();
-    FString Source = ClassFeatureSource->GetText().ToString();
-    int32 Page = FCString::Atoi(*ClassFeaturePage->GetText().ToString());
-
-    if (Name.IsEmpty() || Source.IsEmpty() || Page <= 0)
-        return;
-
-    ForgeCharacterFeature NewFeature;
-    NewFeature.Name = Name;
-    NewFeature.Source = Source;
-    NewFeature.Page = Page;
-
-    CurrentCharacterData.ClassFeatures.Add(NewFeature);
-
-    ClassFeatureName->SetText(FText::GetEmpty());
-    ClassFeatureSource->SetText(FText::GetEmpty());
-    ClassFeaturePage->SetText(FText::GetEmpty());
-
-    if (UForgeCharacterEditorWidget* CharacterEditor =
-        Cast<UForgeCharacterEditorWidget>(CurrentWidget))
-    {
-        CharacterEditor->SetCharacterData(CurrentCharacterData);
-        CharacterEditor->RefreshClassFeatures();
-    }
-}
-
-void AForgePlayerController::AddSpeciesFeature()
-{
-    if (!SpeciesFeatureName || !SpeciesFeatureSource || !SpeciesFeaturePage)
-        return;
-
-    FString Name = SpeciesFeatureName->GetText().ToString();
-    FString Source = SpeciesFeatureSource->GetText().ToString();
-    int32 Page = FCString::Atoi(*SpeciesFeaturePage->GetText().ToString());
-
-    if (Name.IsEmpty() || Source.IsEmpty() || Page <= 0)
-        return;
-
-    ForgeCharacterFeature NewFeature;
-    NewFeature.Name = Name;
-    NewFeature.Source = Source;
-    NewFeature.Page = Page;
-
-    CurrentCharacterData.SpeciesFeatures.Add(NewFeature);
-
-    SpeciesFeatureName->SetText(FText::GetEmpty());
-    SpeciesFeatureSource->SetText(FText::GetEmpty());
-    SpeciesFeaturePage->SetText(FText::GetEmpty());
-
-    if (UForgeCharacterEditorWidget* CharacterEditor =
-        Cast<UForgeCharacterEditorWidget>(CurrentWidget))
-    {
-        CharacterEditor->SetCharacterData(CurrentCharacterData);
-        CharacterEditor->RefreshSpeciesFeatures();
-    }
-}
-
-void AForgePlayerController::AddFeat()
-{
-    if (!FeatName || !FeatSource || !FeatPage)
-        return;
-
-    FString Name = FeatName->GetText().ToString();
-    FString Source = FeatSource->GetText().ToString();
-    int32 Page = FCString::Atoi(*FeatPage->GetText().ToString());
-
-    if (Name.IsEmpty() || Source.IsEmpty() || Page <= 0)
-        return;
-
-    ForgeCharacterFeature NewFeature;
-    NewFeature.Name = Name;
-    NewFeature.Source = Source;
-    NewFeature.Page = Page;
-
-    CurrentCharacterData.Feats.Add(NewFeature);
-
-    FeatName->SetText(FText::GetEmpty());
-    FeatSource->SetText(FText::GetEmpty());
-    FeatPage->SetText(FText::GetEmpty());
-
-    if (UForgeCharacterEditorWidget* CharacterEditor =
-        Cast<UForgeCharacterEditorWidget>(CurrentWidget))
-    {
-        CharacterEditor->SetCharacterData(CurrentCharacterData);
-        CharacterEditor->RefreshFeats();
-    }
-}
-
-void AForgePlayerController::AddSpell()
-{
-    if (!SpellName || !SpellType || !SpellLevel)
-        return;
-
-    FString Name = SpellName->GetText().ToString();
-    FString Type = SpellType->GetText().ToString();
-    FString LevelText = SpellLevel->GetText().ToString();
-
-    int32 SpellLevelValue= FCString::Atoi(*LevelText);
-
-    if (Name.IsEmpty() || Type.IsEmpty() || SpellLevelValue < 0 || SpellLevelValue > 9)
-        return;
-
-    ForgeCharacterSpell NewSpell;
-    NewSpell.Name = Name;
-    NewSpell.Type = Type;
-    NewSpell.SpellLevel = SpellLevelValue;
-
-    CurrentCharacterData.Spells.Add(NewSpell);
-
-    SpellName->SetText(FText::GetEmpty());
-    SpellType->SetText(FText::GetEmpty());
-    SpellLevel->SetText(FText::GetEmpty());
-
-    if (UForgeCharacterEditorWidget* CharacterEditor =
-        Cast<UForgeCharacterEditorWidget>(CurrentWidget))
-    {
-        CharacterEditor->SetCharacterData(CurrentCharacterData);
-        CharacterEditor->RefreshSpells();
-    }
-}
-
-void AForgePlayerController::AddInventoryItem()
-{
-    if (!ItemName || !ItemQuantity || !ItemWeight)
-        return;
-
-    FString Name = ItemName->GetText().ToString();
-    FString QuantityText = ItemQuantity->GetText().ToString();
-    FString WeightText = ItemWeight->GetText().ToString();
-
-    int32 QuantityValue = FCString::Atoi(*QuantityText);
-    float WeightValue = FCString::Atof(*WeightText);
-
-    if (Name.IsEmpty() || QuantityValue < 1 || WeightValue < 0.0f)
-        return;
-
-    ForgeInventoryItem NewItem;
-    NewItem.ItemName = Name;
-    NewItem.Quantity = QuantityValue;
-    NewItem.Weight = WeightValue;
-
-    CurrentCharacterData.Inventory.Add(NewItem);
-
-    UE_LOG(
-        LogTemp,
-        Warning,
-        TEXT("Inventory now contains %d items. Added: %s"),
-        CurrentCharacterData.Inventory.Num(),
-        *NewItem.ItemName
-    );
-
-    ItemName->SetText(FText::GetEmpty());
-    ItemQuantity->SetText(FText::GetEmpty());
-    ItemWeight->SetText(FText::GetEmpty());
-
-    if (UForgeCharacterEditorWidget* CharacterEditor =
-        Cast<UForgeCharacterEditorWidget>(CurrentWidget))
-    {
-        CharacterEditor->SetCharacterData(CurrentCharacterData);
-        CharacterEditor->RefreshInventory();
     }
 }
 

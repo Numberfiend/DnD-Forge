@@ -7,7 +7,6 @@
 #include "Components/EditableTextBox.h"
 #include "Components/TextBlock.h"
 #include "Components/CheckBox.h"
-#include "Components/ScrollBox.h"
 #include "Camera/CameraActor.h"
 #include "ForgePlayerController.generated.h"
 
@@ -99,16 +98,7 @@ private:
 
     void SetCurrentWidget(TSubclassOf<UUserWidget> WidgetClass);
 
-    UFUNCTION()
-    void OnCharacterNameChanged(const FText& NewText);
-    UFUNCTION()
-    void OnSpeciesChanged(FString SelectedItem, ESelectInfo::Type SelectionType);
-    UFUNCTION()
-    void OnClassChanged(FString SelectedItem, ESelectInfo::Type SelectionType);
-    UFUNCTION()
-    void OnBackgroundChanged(const FText& NewText);
-    UFUNCTION()
-    void OnSubclassChanged(const FText& NewText);
+  
     UFUNCTION()
     void SaveCharacter();
     void UpdateAbilityScore(const FText& NewText, const FString& AbilityName);
@@ -199,84 +189,6 @@ private:
     UCheckBox* HeavyArmour;
     UPROPERTY()
     UCheckBox* Shields;
-
-    //Class/Species/Feats Inputs
-    UPROPERTY()
-    UEditableTextBox* ClassFeatureName;
-    UPROPERTY()
-    UEditableTextBox* ClassFeatureSource;
-    UPROPERTY()
-    UEditableTextBox* ClassFeaturePage;
-    UPROPERTY()
-    UEditableTextBox* SpeciesFeatureName;
-    UPROPERTY()
-    UEditableTextBox* SpeciesFeatureSource;
-    UPROPERTY()
-    UEditableTextBox* SpeciesFeaturePage;
-    UPROPERTY()
-    UEditableTextBox* FeatName;
-    UPROPERTY()
-    UEditableTextBox* FeatSource;
-    UPROPERTY()
-    UEditableTextBox* FeatPage;
-
-    //Feature Scroll Boxes
-    UPROPERTY()
-    UScrollBox* ClassFeaturesScrollBox;
-    UPROPERTY()
-    UScrollBox* SpeciesFeaturesScrollBox;
-    UPROPERTY()
-    UScrollBox* FeatsScrollBox;
-
-    //Add feature functions
-    UFUNCTION()
-    void AddClassFeature();
-    UFUNCTION()
-    void AddSpeciesFeature();
-    UFUNCTION()
-    void AddFeat();
-
-    //SpellInputs
-    UPROPERTY()
-    UEditableTextBox* SpellName;
-    UPROPERTY()
-    UEditableTextBox* SpellType;
-    UPROPERTY()
-    UEditableTextBox* SpellLevel;
-
-    //Spell scroll box
-    UPROPERTY()
-    UScrollBox* SpellsScrollBox;
-
-    //Spell functions
-    UFUNCTION()
-    void AddSpell();
-
-    //Currency input fields
-    UPROPERTY()
-    UEditableTextBox* CopperPieces;
-    UPROPERTY()
-    UEditableTextBox* SilverPieces;
-    UPROPERTY()
-    UEditableTextBox* ElectrumPieces;
-    UPROPERTY()
-    UEditableTextBox* GoldPieces;
-    UPROPERTY()
-    UEditableTextBox* PlatinumPieces;
-
-
-
-    UPROPERTY()
-    UEditableTextBox* ItemName;
-    UPROPERTY()
-    UEditableTextBox* ItemQuantity;
-    UPROPERTY()
-    UEditableTextBox* ItemWeight;
-    UPROPERTY()
-    UScrollBox* InventoryScrollBox;
-
-    UFUNCTION()
-    void AddInventoryItem();
 
 
     UFUNCTION()

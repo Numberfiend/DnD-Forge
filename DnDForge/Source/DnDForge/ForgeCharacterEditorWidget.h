@@ -38,12 +38,48 @@ public:
     UFUNCTION()
     void ShowInventoryTab();
 
+    UFUNCTION()
+    void UpdateCharacterName(const FText& NewText);
+
+    UFUNCTION()
+    void UpdateSpecies(FString SelectedItem, ESelectInfo::Type SelectionType);
+
+    UFUNCTION()
+    void UpdateClass(FString SelectedItem, ESelectInfo::Type SelectionType);
+
+    UFUNCTION()
+    void UpdateBackground(const FText& NewText);
+
+    UFUNCTION()
+    void UpdateSubclass(const FText& NewText);
+
+
+    void RefreshIdentity();
     void RefreshClassFeatures();
     void RefreshSpeciesFeatures();
     void RefreshFeats();
     void RefreshSpells();
-    void RefreshInventory();
     void RefreshCurrency();
+    void RefreshInventory();
+    
+    UFUNCTION()
+    void AddInventoryItem();
+    
+    UFUNCTION()
+    void AddClassFeature();
+
+    UFUNCTION()
+    void AddSpeciesFeature();
+
+    UFUNCTION()
+    void AddFeat();
+
+    UFUNCTION()
+    void AddSpell();
+
+
+    UFUNCTION()
+    void UpdateCurrencyFromUI();
 
 private:
 
