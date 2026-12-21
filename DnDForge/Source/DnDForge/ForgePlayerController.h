@@ -6,7 +6,6 @@
 #include "CharacterData.h"
 #include "Components/EditableTextBox.h"
 #include "Components/TextBlock.h"
-#include "Components/CheckBox.h"
 #include "Camera/CameraActor.h"
 #include "ForgePlayerController.generated.h"
 
@@ -101,112 +100,5 @@ private:
   
     UFUNCTION()
     void SaveCharacter();
-    void UpdateAbilityScore(const FText& NewText, const FString& AbilityName);
-
-    //Ability Scores
-    UPROPERTY()
-    UEditableTextBox*StrengthTextBox;
-
-    UPROPERTY()
-    UTextBlock* StrengthModifierText;
-    UPROPERTY()
-    UEditableTextBox* DexterityTextBox;
-
-    UPROPERTY()
-    UTextBlock* DexterityModifierText;
-    UPROPERTY()
-    UEditableTextBox* ConstitutionTextBox;
-
-    UPROPERTY()
-    UTextBlock* ConstitutionModifierText;
-    UPROPERTY()
-    UEditableTextBox* IntelligenceTextBox;
-
-    UPROPERTY()
-    UTextBlock* IntelligenceModifierText;
-    UPROPERTY()
-    UEditableTextBox* WisdomTextBox;
-
-    UPROPERTY()
-    UTextBlock* WisdomModifierText;
-    UPROPERTY()
-    UEditableTextBox* CharismaTextBox;
-
-    UPROPERTY()
-    UTextBlock* CharismaModifierText;
-
-    UPROPERTY()
-    UCheckBox* StrengthSavingThrowCheckBox;
-    UPROPERTY()
-    UCheckBox* DexteritySavingThrowCheckBox;
-    UPROPERTY()
-    UCheckBox* ConstitutionSavingThrowCheckBox;
-    UPROPERTY()
-    UCheckBox* IntelligenceSavingThrowCheckBox;
-    UPROPERTY()
-    UCheckBox* WisdomSavingThrowCheckBox;
-    UPROPERTY()
-    UCheckBox* CharismaSavingThrowCheckBox;
-
-    UPROPERTY()
-    UEditableTextBox* Level;
-    UPROPERTY()
-    UEditableTextBox* ArmourClass;
-    UPROPERTY()
-    UEditableTextBox* HitPoint;
-    UPROPERTY()
-    UEditableTextBox* HitDie;
-    UPROPERTY()
-    UEditableTextBox* Initiative;
-    UPROPERTY()
-    UEditableTextBox* Speed;
-    UPROPERTY()
-    UEditableTextBox* Size;
-    UPROPERTY()
-    UEditableTextBox* PassivePerception;
-    UPROPERTY()
-    UEditableTextBox* SpellcastingAbility;
-    UPROPERTY()
-    UEditableTextBox* SpellSaveDC;
-    UPROPERTY()
-    UEditableTextBox* SpellAttackBonus;
-
-    //Weapon Prof Checkboxes
-    UPROPERTY()
-    UCheckBox* SMW;
-    UPROPERTY()
-    UCheckBox* SRW;
-    UPROPERTY()
-    UCheckBox* MMW;
-    UPROPERTY()
-    UCheckBox* MRW;
-    //Armour Prof Checkboxes
-    UPROPERTY()
-    UCheckBox* LightArmour;
-    UPROPERTY()
-    UCheckBox* MediumArmour;
-    UPROPERTY()
-    UCheckBox* HeavyArmour;
-    UPROPERTY()
-    UCheckBox* Shields;
-
-
-    UFUNCTION()
-    void OnStrengthChanged(const FText& NewText);
-
-    UFUNCTION()
-    void OnDexterityChanged(const FText& NewText);
-
-    UFUNCTION()
-    void OnConstitutionChanged(const FText& NewText);
-
-    UFUNCTION()
-    void OnIntelligenceChanged(const FText& NewText);
-
-    UFUNCTION()
-    void OnWisdomChanged(const FText& NewText);
-
-    UFUNCTION()
-    void OnCharismaChanged(const FText& NewText);
 
 };

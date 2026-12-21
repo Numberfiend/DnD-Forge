@@ -3,6 +3,7 @@
 #include "Components/TextBlock.h"
 #include "Components/EditableTextBox.h"
 #include "Components/ComboBoxString.h"
+#include "Components/CheckBox.h"
 
 void UForgeCharacterEditorWidget::SetCharacterData(
     const ForgeCharacterData& InCharacterData)
@@ -183,6 +184,161 @@ void UForgeCharacterEditorWidget::NativeConstruct()
         );
     }
 
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_Strength"))))
+    {
+        Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateStrength);
+    }
+
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_Dexterity"))))
+    {
+        Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateDexterity);
+    }
+
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_Constitution"))))
+    {
+        Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateConstitution);
+    }
+
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_Intelligence"))))
+    {
+        Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateIntelligence);
+    }
+
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_Wisdom"))))
+    {
+        Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateWisdom);
+    }
+
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_Charisma"))))
+    {
+        Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateCharisma);
+    }
+
+    if (UCheckBox* Box = Cast<UCheckBox>(GetWidgetFromName(TEXT("CB_StrengthSavingThrow"))))
+    {
+        Box->OnCheckStateChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateStrengthSavingThrow);
+    }
+
+    if (UCheckBox* Box = Cast<UCheckBox>(GetWidgetFromName(TEXT("CB_DexteritySavingThrow"))))
+    {
+        Box->OnCheckStateChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateDexteritySavingThrow);
+    }
+
+    if (UCheckBox* Box = Cast<UCheckBox>(GetWidgetFromName(TEXT("CB_ConstitutionSavingThrow"))))
+    {
+        Box->OnCheckStateChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateConstitutionSavingThrow);
+    }
+
+    if (UCheckBox* Box = Cast<UCheckBox>(GetWidgetFromName(TEXT("CB_IntelligenceSavingThrow"))))
+    {
+        Box->OnCheckStateChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateIntelligenceSavingThrow);
+    }
+
+    if (UCheckBox* Box = Cast<UCheckBox>(GetWidgetFromName(TEXT("CB_WisdomSavingThrow"))))
+    {
+        Box->OnCheckStateChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateWisdomSavingThrow);
+    }
+
+    if (UCheckBox* Box = Cast<UCheckBox>(GetWidgetFromName(TEXT("CB_CharismaSavingThrow"))))
+    {
+        Box->OnCheckStateChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateCharismaSavingThrow);
+    }
+
+    if (UCheckBox* Box = Cast<UCheckBox>(GetWidgetFromName(TEXT("CB_SMW"))))
+    {
+        Box->OnCheckStateChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateSimpleMeleeWeapons);
+    }
+
+    if (UCheckBox* Box = Cast<UCheckBox>(GetWidgetFromName(TEXT("CB_SRW"))))
+    {
+        Box->OnCheckStateChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateSimpleRangedWeapons);
+    }
+
+    if (UCheckBox* Box = Cast<UCheckBox>(GetWidgetFromName(TEXT("CB_MMW"))))
+    {
+        Box->OnCheckStateChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateMartialMeleeWeapons);
+    }
+
+    if (UCheckBox* Box = Cast<UCheckBox>(GetWidgetFromName(TEXT("CB_MRW"))))
+    {
+        Box->OnCheckStateChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateMartialRangedWeapons);
+    }
+
+
+    if (UCheckBox* Box = Cast<UCheckBox>(GetWidgetFromName(TEXT("CB_LA"))))
+    {
+        Box->OnCheckStateChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateLightArmour);
+    }
+
+    if (UCheckBox* Box = Cast<UCheckBox>(GetWidgetFromName(TEXT("CB_MA"))))
+    {
+        Box->OnCheckStateChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateMediumArmour);
+    }
+
+    if (UCheckBox* Box = Cast<UCheckBox>(GetWidgetFromName(TEXT("CB_HA"))))
+    {
+        Box->OnCheckStateChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateHeavyArmour);
+    }
+
+    if (UCheckBox* Box = Cast<UCheckBox>(GetWidgetFromName(TEXT("CB_Sh"))))
+    {
+        Box->OnCheckStateChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateShields);
+    }
+
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_Level"))))
+    {
+        Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateLevel);
+    }
+
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_ArmourClass"))))
+    {
+        Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateArmourClass);
+    }
+
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_HitPoint"))))
+    {
+        Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateMaximumHitPoints);
+    }
+
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_HitDie"))))
+    {
+        Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateHitDie);
+    }
+
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_Initiative"))))
+    {
+        Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateInitiative);
+    }
+
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_Speed"))))
+    {
+        Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateSpeed);
+    }
+
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_Size"))))
+    {
+        Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateSize);
+    }
+
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_PassivePerception"))))
+    {
+        Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdatePassivePerception);
+    }
+
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_SpellcastingAbility"))))
+    {
+        Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateSpellcastingAbility);
+    }
+
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_SpellSaveDC"))))
+    {
+        Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateSpellSaveDC);
+    }
+
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_SpellAttackBonus"))))
+    {
+        Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateSpellAttackBonus);
+    }
 
     if (UButton* AddClassFeatureButton = Cast<UButton>(
         GetWidgetFromName(TEXT("BTN_AddClassFeature"))))
@@ -300,6 +456,299 @@ void UForgeCharacterEditorWidget::UpdateSubclass(const FText& NewText)
     CurrentCharacterData.Subclass = NewText.ToString();
 }
 
+void UForgeCharacterEditorWidget::UpdateStrength(const FText& NewText)
+{
+    UpdateAbilityScore(NewText, TEXT("Strength"));
+}
+
+void UForgeCharacterEditorWidget::UpdateDexterity(const FText& NewText)
+{
+    UpdateAbilityScore(NewText, TEXT("Dexterity"));
+}
+
+void UForgeCharacterEditorWidget::UpdateConstitution(const FText& NewText)
+{
+    UpdateAbilityScore(NewText, TEXT("Constitution"));
+}
+
+void UForgeCharacterEditorWidget::UpdateIntelligence(const FText& NewText)
+{
+    UpdateAbilityScore(NewText, TEXT("Intelligence"));
+}
+
+void UForgeCharacterEditorWidget::UpdateWisdom(const FText& NewText)
+{
+    UpdateAbilityScore(NewText, TEXT("Wisdom"));
+}
+
+void UForgeCharacterEditorWidget::UpdateCharisma(const FText& NewText)
+{
+    UpdateAbilityScore(NewText, TEXT("Charisma"));
+}
+
+void UForgeCharacterEditorWidget::UpdateAbilityScore(
+    const FText& NewText,
+    const FString& AbilityName)
+{
+    const int32 NewValue = FCString::Atoi(*NewText.ToString());
+
+    int32* Score = nullptr;
+    UTextBlock* ModifierText = nullptr;
+
+    if (AbilityName == TEXT("Strength"))
+    {
+        Score = &CurrentCharacterData.Strength;
+        ModifierText = Cast<UTextBlock>(GetWidgetFromName(TEXT("TXT_StrengthModifier")));
+    }
+    else if (AbilityName == TEXT("Dexterity"))
+    {
+        Score = &CurrentCharacterData.Dexterity;
+        ModifierText = Cast<UTextBlock>(GetWidgetFromName(TEXT("TXT_DexterityModifier")));
+    }
+    else if (AbilityName == TEXT("Constitution"))
+    {
+        Score = &CurrentCharacterData.Constitution;
+        ModifierText = Cast<UTextBlock>(GetWidgetFromName(TEXT("TXT_ConstitutionModifier")));
+    }
+    else if (AbilityName == TEXT("Intelligence"))
+    {
+        Score = &CurrentCharacterData.Intelligence;
+        ModifierText = Cast<UTextBlock>(GetWidgetFromName(TEXT("TXT_IntelligenceModifier")));
+    }
+    else if (AbilityName == TEXT("Wisdom"))
+    {
+        Score = &CurrentCharacterData.Wisdom;
+        ModifierText = Cast<UTextBlock>(GetWidgetFromName(TEXT("TXT_WisdomModifier")));
+    }
+    else if (AbilityName == TEXT("Charisma"))
+    {
+        Score = &CurrentCharacterData.Charisma;
+        ModifierText = Cast<UTextBlock>(GetWidgetFromName(TEXT("TXT_CharismaModifier")));
+    }
+
+    if (!Score || !ModifierText)
+    {
+        return;
+    }
+
+    *Score = NewValue;
+
+    const int32 Modifier = FMath::FloorToInt((NewValue - 10) / 2.0f);
+
+    const FString ModifierString = FString::Printf(
+        TEXT("Modifier: %s%d"),
+        Modifier >= 0 ? TEXT("+") : TEXT(""),
+        Modifier
+    );
+
+    ModifierText->SetText(FText::FromString(ModifierString));
+}
+
+void UForgeCharacterEditorWidget::RefreshAbilityScores()
+{
+    const TArray<TPair<FString, FString>> AbilityWidgets =
+    {
+        { TEXT("Strength"), TEXT("TXT_Strength") },
+        { TEXT("Dexterity"), TEXT("TXT_Dexterity") },
+        { TEXT("Constitution"), TEXT("TXT_Constitution") },
+        { TEXT("Intelligence"), TEXT("TXT_Intelligence") },
+        { TEXT("Wisdom"), TEXT("TXT_Wisdom") },
+        { TEXT("Charisma"), TEXT("TXT_Charisma") }
+    };
+
+    for (const TPair<FString, FString>& Ability : AbilityWidgets)
+    {
+        UEditableTextBox* ScoreBox =
+            Cast<UEditableTextBox>(GetWidgetFromName(*Ability.Value));
+
+        if (!ScoreBox)
+        {
+            continue;
+        }
+
+        int32 Score = 10;
+
+        if (Ability.Key == TEXT("Strength")) Score = CurrentCharacterData.Strength;
+        else if (Ability.Key == TEXT("Dexterity")) Score = CurrentCharacterData.Dexterity;
+        else if (Ability.Key == TEXT("Constitution")) Score = CurrentCharacterData.Constitution;
+        else if (Ability.Key == TEXT("Intelligence")) Score = CurrentCharacterData.Intelligence;
+        else if (Ability.Key == TEXT("Wisdom")) Score = CurrentCharacterData.Wisdom;
+        else if (Ability.Key == TEXT("Charisma")) Score = CurrentCharacterData.Charisma;
+
+        ScoreBox->SetText(FText::AsNumber(Score));
+        UpdateAbilityScore(ScoreBox->GetText(), Ability.Key);
+    }
+}
+
+void UForgeCharacterEditorWidget::UpdateStrengthSavingThrow(bool bIsChecked)
+{
+    if (bIsChecked)
+        CurrentCharacterData.SavingThrowProficiencies.AddUnique(TEXT("Str"));
+    else
+        CurrentCharacterData.SavingThrowProficiencies.Remove(TEXT("Str"));
+}
+
+void UForgeCharacterEditorWidget::UpdateDexteritySavingThrow(bool bIsChecked)
+{
+    if (bIsChecked)
+        CurrentCharacterData.SavingThrowProficiencies.AddUnique(TEXT("Dex"));
+    else
+        CurrentCharacterData.SavingThrowProficiencies.Remove(TEXT("Dex"));
+}
+
+void UForgeCharacterEditorWidget::UpdateConstitutionSavingThrow(bool bIsChecked)
+{
+    if (bIsChecked)
+        CurrentCharacterData.SavingThrowProficiencies.AddUnique(TEXT("Con"));
+    else
+        CurrentCharacterData.SavingThrowProficiencies.Remove(TEXT("Con"));
+}
+
+void UForgeCharacterEditorWidget::UpdateIntelligenceSavingThrow(bool bIsChecked)
+{
+    if (bIsChecked)
+        CurrentCharacterData.SavingThrowProficiencies.AddUnique(TEXT("Int"));
+    else
+        CurrentCharacterData.SavingThrowProficiencies.Remove(TEXT("Int"));
+}
+
+void UForgeCharacterEditorWidget::UpdateWisdomSavingThrow(bool bIsChecked)
+{
+    if (bIsChecked)
+        CurrentCharacterData.SavingThrowProficiencies.AddUnique(TEXT("Wis"));
+    else
+        CurrentCharacterData.SavingThrowProficiencies.Remove(TEXT("Wis"));
+}
+
+void UForgeCharacterEditorWidget::UpdateCharismaSavingThrow(bool bIsChecked)
+{
+    if (bIsChecked)
+        CurrentCharacterData.SavingThrowProficiencies.AddUnique(TEXT("Cha"));
+    else
+        CurrentCharacterData.SavingThrowProficiencies.Remove(TEXT("Cha"));
+}
+
+void UForgeCharacterEditorWidget::UpdateSimpleMeleeWeapons(bool bIsChecked)
+{
+    if (bIsChecked)
+        CurrentCharacterData.WeaponProficiencies.AddUnique(TEXT("Simple Melee Weapons"));
+    else
+        CurrentCharacterData.WeaponProficiencies.Remove(TEXT("Simple Melee Weapons"));
+}
+
+void UForgeCharacterEditorWidget::UpdateMartialMeleeWeapons(bool bIsChecked)
+{
+    if (bIsChecked)
+        CurrentCharacterData.WeaponProficiencies.AddUnique(TEXT("Simple Martial Weapons"));
+    else
+        CurrentCharacterData.WeaponProficiencies.Remove(TEXT("Simple Martial Weapons"));
+}
+
+void UForgeCharacterEditorWidget::UpdateSimpleRangedWeapons(bool bIsChecked)
+{
+    if (bIsChecked)
+        CurrentCharacterData.WeaponProficiencies.AddUnique(TEXT("Simple Ranged Weapons"));
+    else
+        CurrentCharacterData.WeaponProficiencies.Remove(TEXT("Simple Ranged Weapons"));
+}
+
+void UForgeCharacterEditorWidget::UpdateMartialRangedWeapons(bool bIsChecked)
+{
+    if (bIsChecked)
+        CurrentCharacterData.WeaponProficiencies.AddUnique(TEXT("Martial Ranged Weapons"));
+    else
+        CurrentCharacterData.WeaponProficiencies.Remove(TEXT("Martial Ranged Weapons"));
+}
+
+void UForgeCharacterEditorWidget::UpdateLightArmour(bool bIsChecked)
+{
+    if (bIsChecked)
+        CurrentCharacterData.ArmourProficiencies.AddUnique(TEXT("Light Armour"));
+    else
+        CurrentCharacterData.ArmourProficiencies.Remove(TEXT("Light Armour"));
+}
+
+void UForgeCharacterEditorWidget::UpdateMediumArmour(bool bIsChecked)
+{
+    if (bIsChecked)
+        CurrentCharacterData.ArmourProficiencies.AddUnique(TEXT("Medium Armour"));
+    else
+        CurrentCharacterData.ArmourProficiencies.Remove(TEXT("Medium Armour"));
+}
+
+void UForgeCharacterEditorWidget::UpdateHeavyArmour(bool bIsChecked)
+{
+    if (bIsChecked)
+        CurrentCharacterData.ArmourProficiencies.AddUnique(TEXT("Heavy Armour"));
+    else
+        CurrentCharacterData.ArmourProficiencies.Remove(TEXT("Heavy Armour"));
+}
+
+void UForgeCharacterEditorWidget::UpdateShields(bool bIsChecked)
+{
+    if (bIsChecked)
+        CurrentCharacterData.ArmourProficiencies.AddUnique(TEXT("Shields"));
+    else
+        CurrentCharacterData.ArmourProficiencies.Remove(TEXT("Shields"));
+}
+
+void UForgeCharacterEditorWidget::UpdateLevel(const FText& NewText)
+{
+    CurrentCharacterData.Level = FCString::Atoi(*NewText.ToString());
+}
+
+void UForgeCharacterEditorWidget::UpdateArmourClass(const FText& NewText)
+{
+    CurrentCharacterData.ArmourClass = FCString::Atoi(*NewText.ToString());
+}
+
+void UForgeCharacterEditorWidget::UpdateMaximumHitPoints(const FText& NewText)
+{
+    CurrentCharacterData.MaximumHitPoints = FCString::Atoi(*NewText.ToString());
+}
+
+void UForgeCharacterEditorWidget::UpdateHitDie(const FText& NewText)
+{
+    CurrentCharacterData.HitDie = NewText.ToString();
+}
+
+void UForgeCharacterEditorWidget::UpdateInitiative(const FText& NewText)
+{
+    CurrentCharacterData.Initiative = FCString::Atoi(*NewText.ToString());
+}
+
+void UForgeCharacterEditorWidget::UpdateSpeed(const FText& NewText)
+{
+    CurrentCharacterData.Speed = FCString::Atoi(*NewText.ToString());
+}
+
+void UForgeCharacterEditorWidget::UpdateSize(const FText& NewText)
+{
+    CurrentCharacterData.Size = NewText.ToString();
+}
+
+void UForgeCharacterEditorWidget::UpdatePassivePerception(const FText& NewText)
+{
+    CurrentCharacterData.PassivePerception = FCString::Atoi(*NewText.ToString());
+}
+
+void UForgeCharacterEditorWidget::UpdateSpellcastingAbility(const FText& NewText)
+{
+    CurrentCharacterData.SpellcastingAbility = NewText.ToString();
+}
+
+void UForgeCharacterEditorWidget::UpdateSpellSaveDC(const FText& NewText)
+{
+    CurrentCharacterData.SpellSaveDC = FCString::Atoi(*NewText.ToString());
+}
+
+void UForgeCharacterEditorWidget::UpdateSpellAttackBonus(const FText& NewText)
+{
+    CurrentCharacterData.SpellAttackBonus = FCString::Atoi(*NewText.ToString());
+}
+
+
+
 void UForgeCharacterEditorWidget::RefreshIdentity()
 {
     if (UEditableTextBox* NameTextBox =
@@ -337,6 +786,94 @@ void UForgeCharacterEditorWidget::RefreshIdentity()
             FText::FromString(CurrentCharacterData.Subclass)
         );
     }
+}
+
+void UForgeCharacterEditorWidget::RefreshSavingThrowCheckboxes()
+{
+    const TArray<TPair<FString, FString>> SavingThrowWidgets =
+    {
+        { TEXT("Str"), TEXT("CB_StrengthSavingThrow") },
+        { TEXT("Dex"), TEXT("CB_DexteritySavingThrow") },
+        { TEXT("Con"), TEXT("CB_ConstitutionSavingThrow") },
+        { TEXT("Int"), TEXT("CB_IntelligenceSavingThrow") },
+        { TEXT("Wis"), TEXT("CB_WisdomSavingThrow") },
+        { TEXT("Cha"), TEXT("CB_CharismaSavingThrow") }
+    };
+
+    for (const TPair<FString, FString>& Entry : SavingThrowWidgets)
+    {
+        if (UCheckBox* CheckBox = Cast<UCheckBox>(
+            GetWidgetFromName(*Entry.Value)))
+        {
+            CheckBox->SetIsChecked(
+                CurrentCharacterData.SavingThrowProficiencies.Contains(
+                    Entry.Key
+                )
+            );
+        }
+    }
+}
+
+void UForgeCharacterEditorWidget::RefreshWeaponAndArmourProficiencies()
+{
+    const TArray<TPair<FString, FString>> WeaponWidgets =
+    {
+        { TEXT("Simple Melee Weapons"), TEXT("CB_SMW") },
+        { TEXT("Simple Ranged Weapons"), TEXT("CB_SRW") },
+        { TEXT("Martial Melee Weapons"), TEXT("CB_MMW") },
+        { TEXT("Martial Ranged Weapons"), TEXT("CB_MRW") }
+    };
+
+    for (const TPair<FString, FString>& Entry : WeaponWidgets)
+    {
+        if (UCheckBox* CheckBox = Cast<UCheckBox>(GetWidgetFromName(*Entry.Value)))
+        {
+            CheckBox->SetIsChecked(
+                CurrentCharacterData.WeaponProficiencies.Contains(Entry.Key)
+            );
+        }
+    }
+
+    const TArray<TPair<FString, FString>> ArmourWidgets =
+    {
+        { TEXT("Light Armour"), TEXT("CB_LA") },
+        { TEXT("Medium Armour"), TEXT("CB_MA") },
+        { TEXT("Heavy Armour"), TEXT("CB_HA") },
+        { TEXT("Shields"), TEXT("CB_Sh") }
+    };
+
+    for (const TPair<FString, FString>& Entry : ArmourWidgets)
+    {
+        if (UCheckBox* CheckBox = Cast<UCheckBox>(GetWidgetFromName(*Entry.Value)))
+        {
+            CheckBox->SetIsChecked(
+                CurrentCharacterData.ArmourProficiencies.Contains(Entry.Key)
+            );
+        }
+    }
+}
+
+void UForgeCharacterEditorWidget::RefreshCombatFields()
+{
+    auto SetTextField = [this](const TCHAR* WidgetName, const FString& Value)
+        {
+            if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(WidgetName)))
+            {
+                Box->SetText(FText::FromString(Value));
+            }
+        };
+
+    SetTextField(TEXT("TXT_Level"), FString::FromInt(CurrentCharacterData.Level));
+    SetTextField(TEXT("TXT_ArmourClass"), FString::FromInt(CurrentCharacterData.ArmourClass));
+    SetTextField(TEXT("TXT_HitPoint"), FString::FromInt(CurrentCharacterData.MaximumHitPoints));
+    SetTextField(TEXT("TXT_HitDie"), CurrentCharacterData.HitDie);
+    SetTextField(TEXT("TXT_Initiative"), FString::FromInt(CurrentCharacterData.Initiative));
+    SetTextField(TEXT("TXT_Speed"), FString::FromInt(CurrentCharacterData.Speed));
+    SetTextField(TEXT("TXT_Size"), CurrentCharacterData.Size);
+    SetTextField(TEXT("TXT_PassivePerception"), FString::FromInt(CurrentCharacterData.PassivePerception));
+    SetTextField(TEXT("TXT_SpellcastingAbility"), CurrentCharacterData.SpellcastingAbility);
+    SetTextField(TEXT("TXT_SpellSaveDC"), FString::FromInt(CurrentCharacterData.SpellSaveDC));
+    SetTextField(TEXT("TXT_SpellAttackBonus"), FString::FromInt(CurrentCharacterData.SpellAttackBonus));
 }
 
 void UForgeCharacterEditorWidget::RefreshClassFeatures()
