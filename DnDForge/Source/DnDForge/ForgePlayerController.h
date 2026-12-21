@@ -111,20 +111,6 @@ private:
     void OnSubclassChanged(const FText& NewText);
     UFUNCTION()
     void SaveCharacter();
-
-    UFUNCTION()
-    void ShowOriginTab();
-    UFUNCTION()
-    void ShowAbilityScoresTab();
-    UFUNCTION()
-    void ShowCombatTab();
-    UFUNCTION()
-    void ShowFeaturesTab();
-    UFUNCTION()
-    void ShowSpellTab();
-    UFUNCTION()
-    void ShowInventoryTab();
-
     void UpdateAbilityScore(const FText& NewText, const FString& AbilityName);
 
     //Ability Scores
@@ -250,14 +236,6 @@ private:
     UFUNCTION()
     void AddFeat();
 
-    //Scroll box functions
-    
-    void RefreshClassFeatures();
-   
-    void RefreshSpeciesFeatures();
-   
-    void RefreshFeats();
-
     //SpellInputs
     UPROPERTY()
     UEditableTextBox* SpellName;
@@ -273,7 +251,6 @@ private:
     //Spell functions
     UFUNCTION()
     void AddSpell();
-    void RefreshSpells();
 
     //Currency input fields
     UPROPERTY()
@@ -287,7 +264,7 @@ private:
     UPROPERTY()
     UEditableTextBox* PlatinumPieces;
 
-    void RefreshCurrency();
+
 
     UPROPERTY()
     UEditableTextBox* ItemName;
@@ -300,7 +277,6 @@ private:
 
     UFUNCTION()
     void AddInventoryItem();
-    void RefreshInventory();
 
 
     UFUNCTION()
