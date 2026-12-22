@@ -65,8 +65,7 @@ void UForgeCharacterEditorWidget::SetActiveTab(FName ActiveTab)
 
     
     SetPanelVisibility(TEXT("VB_Origin"), TEXT("Origin"));
-
-    
+      
     SetPanelVisibility(TEXT("VB_AbilityScores"), TEXT("AbilityScores"));
 
  
@@ -295,7 +294,7 @@ void UForgeCharacterEditorWidget::NativeConstruct()
         Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateArmourClass);
     }
 
-    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_HitPoint"))))
+    if (UEditableTextBox* Box = Cast<UEditableTextBox>(GetWidgetFromName(TEXT("TXT_HitPoints"))))
     {
         Box->OnTextChanged.AddDynamic(this, &UForgeCharacterEditorWidget::UpdateMaximumHitPoints);
     }
@@ -385,6 +384,7 @@ void UForgeCharacterEditorWidget::NativeConstruct()
             &UForgeCharacterEditorWidget::AddInventoryItem
         );
     }
+    ShowOriginTab();
 
 }
 
